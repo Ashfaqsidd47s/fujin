@@ -8,12 +8,22 @@
 
 @source "../node_modules/fumadocs-ui/dist/**/*.js";
 @source "../registry/**/*.{ts,tsx}";
+@source "../ecommerce/**/*.{ts,tsx}";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+
+  /* Motion curves for the e-commerce gallery. Mirrored for JS in
+     `ecommerce/lib/motion.ts`. */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-quart: cubic-bezier(0.5, 0, 0.75, 0);
+  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-marquee: marquee var(--marquee-duration, 30s) linear infinite;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -180,5 +190,22 @@
   }
   100% {
     transform: translateX(300%);
+  }
+}
+
+/* E-commerce gallery. A marquee track holds its content twice and slides by
+   exactly one copy, so the loop has no seam. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Scroll-snap carousels keep native scrolling but hide the bar; prev/next
+   buttons and dots take over as the visible affordance. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }

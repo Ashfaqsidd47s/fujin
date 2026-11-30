@@ -36,6 +36,9 @@ const config = {
   reactStrictMode: true,
   poweredByHeader: false,
   typedRoutes: true,
+  // The e-commerce gallery embeds dozens of preview iframes; the dev badge
+  // would float over every one of them.
+  devIndicators: false,
   // `NEXT_OUTPUT=standalone` builds a self-contained server for Docker.
   output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   outputFileTracingRoot: fileURLToPath(new URL("../../", import.meta.url)),
