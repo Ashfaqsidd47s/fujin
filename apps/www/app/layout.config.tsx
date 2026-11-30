@@ -26,5 +26,6 @@ export const baseOptions: BaseLayoutProps = {
       active: "nested-url",
     },
     { text: "Recipes", url: "/docs/recipes", active: "nested-url" },
+    { text: "E-commerce", url: "/ecommerce", active: "nested-url" },
   ],
 }
