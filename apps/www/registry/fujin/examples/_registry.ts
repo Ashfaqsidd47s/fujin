@@ -574,4 +574,26 @@ export const examples: RegistryItemInput[] = [
       },
     ],
   },
+  {
+    name: "coffee-cup-demo",
+    type: "registry:example",
+    registryDependencies: ["coffee-cup", "button"],
+    files: [
+      {
+        path: "registry/fujin/examples/coffee-cup-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "laptop-film-demo",
+    type: "registry:example",
+    registryDependencies: ["laptop-film", "coffee-cup"],
+    files: [
+      {
+        path: "registry/fujin/examples/laptop-film-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
 ]

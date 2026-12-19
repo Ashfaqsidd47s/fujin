@@ -213,4 +213,12 @@ export const Index: Record<
     name: "receipt-card-demo",
     component: React.lazy(() => import("@/registry/fujin/examples/receipt-card-demo")),
   },
+  "coffee-cup-demo": {
+    name: "coffee-cup-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/coffee-cup-demo")),
+  },
+  "laptop-film-demo": {
+    name: "laptop-film-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/laptop-film-demo")),
+  },
 }
