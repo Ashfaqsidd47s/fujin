@@ -1,0 +1,58 @@
+---
+title: Magnetic Dot Grid
+description: An even dot grid that leans toward the cursor and swells around it, every dot on its own spring.
+component: magnetic-dot-grid
+status: new
+---
+
+<ComponentPreview name="magnetic-dot-grid-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/magnetic-dot-grid
+```
+
+It brings `cursor-kit`, the engine every cursor effect shares. See
+[all nine effects](/docs/animated/cursor) with live controls.
+
+## Usage
+
+```tsx
+import { MagneticDotGrid } from "@/components/magnetic-dot-grid"
+```
+
+```tsx
+<section className="relative isolate">
+  <MagneticDotGrid mode="attract" />
+  <YourContent />
+</section>
+```
+
+It is a layer: `absolute inset-0 -z-10`. Give its parent `relative isolate`
+and put your content after it. It never takes pointer events, so links and text
+on top keep working.
+
+## Behaviour
+
+- Reads the cursor from one shared listener on the window, inside an
+  animation frame: moving the mouse never re-renders React.
+- Pauses off screen and in background tabs, and sleeps when nothing moves.
+- Touch: a drag scrolls the page, so it only answers taps.
+- `prefers-reduced-motion`: no animation loop; it draws one still frame, or nothing.
+
+## API Reference
+
+<TypeTable
+  type={{
+    spacing: { type: "number", default: "24" },
+    radius: { type: "number", default: "160" },
+    mode: { type: "\"attract\" | \"repel\"", default: "\"attract\"" },
+    size: { type: "number", default: "1.2" },
+    scale: { type: "number", default: "2.4" },
+    color: { type: "string", default: '"var(--foreground)"' },
+    intensity: { type: "number", default: "1", description: "0-2" },
+    speed: { type: "number", default: "1", description: "0-3" },
+    enabled: { type: "boolean", default: "true" },
+  }}
+/>

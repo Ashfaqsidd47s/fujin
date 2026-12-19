@@ -1,0 +1,56 @@
+---
+title: Orbit Button
+description: A button with one thin beam of light running round its edge, like a comet with a fading tail.
+component: orbit-button
+status: new
+---
+
+<ComponentPreview name="orbit-button-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/orbit-button
+```
+
+## Usage
+
+```tsx
+import { OrbitButton } from "@/components/orbit-button"
+```
+
+```tsx
+<OrbitButton size="lg" orbitColor="var(--success)">
+  Start measuring <ArrowRightIcon />
+</OrbitButton>
+```
+
+## How it works
+
+Behind the button sits a 1px edge lit by a turning conic gradient: a short
+bright head with a fading tail. `glow` adds a faint halo that follows it. The turn is a Web
+Animation, so you add no keyframes. The button itself is not clipped, so its
+focus ring stays whole.
+
+Give it an opaque background (every variant but `ghost` and `link` has
+one), or the light shows through.
+
+## Accessibility
+
+- It is a normal Fujin `Button`, with the same role, keyboard behaviour and
+  focus ring. The light is decorative.
+- With `prefers-reduced-motion` the light holds still.
+
+## API Reference
+
+<TypeTable
+  type={{
+    orbitColor: { type: "string", default: "\"var(--chart-1)\"" },
+    speed: { type: "number", default: "4", description: "Seconds per lap." },
+    glow: { type: "boolean", default: "false", description: "A faint halo that follows the beam." },
+    enabled: { type: "boolean", default: "true" },
+    wrapperClassName: { type: "string", description: "Classes for the wrapper; the button gets className." },
+  }}
+/>
+
+All `Button` props pass through.

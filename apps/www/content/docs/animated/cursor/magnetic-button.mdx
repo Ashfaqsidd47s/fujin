@@ -1,0 +1,51 @@
+---
+title: Magnetic Button
+description: Buttons that lean toward a nearby cursor and snap back with a small, natural bounce; the label leans a little further.
+component: magnetic-button
+status: new
+---
+
+<ComponentPreview name="magnetic-button-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/magnetic-button
+```
+
+It brings `cursor-kit`, the engine every cursor effect shares. See
+[all nine effects](/docs/animated/cursor) with live controls.
+
+## Usage
+
+```tsx
+import { Magnetic, MagneticButton } from "@/components/magnetic-button"
+```
+
+```tsx
+<MagneticButton size="lg">Get started</MagneticButton>
+
+// Anything else:
+<Magnetic strength={0.5}>
+  <a href="/changelog">What's new</a>
+</Magnetic>
+```
+
+## Behaviour
+
+- Reads the cursor from one shared listener on the window, inside an
+  animation frame: moving the mouse never re-renders React.
+- Pauses off screen and in background tabs, and sleeps when nothing moves.
+- Touch: no movement; a finger is scrolling, not aiming.
+- `prefers-reduced-motion`: stays still.
+
+## API Reference
+
+<TypeTable
+  type={{
+    strength: { type: "number", default: "0.35" },
+    radius: { type: "number", default: "60" },
+    inner: { type: "number", default: "0.4" },
+    enabled: { type: "boolean", default: "true" },
+  }}
+/>

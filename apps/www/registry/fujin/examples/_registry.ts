@@ -596,4 +596,257 @@ export const examples: RegistryItemInput[] = [
       },
     ],
   },
+  {
+    name: "video-background-demo",
+    type: "registry:example",
+    registryDependencies: ["video-background"],
+    files: [
+      {
+        path: "registry/fujin/examples/video-background-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "glass-button-demo",
+    type: "registry:example",
+    registryDependencies: ["glass-button"],
+    files: [
+      {
+        path: "registry/fujin/examples/glass-button-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "felt-hero-demo",
+    type: "registry:example",
+    registryDependencies: ["felt-hero"],
+    files: [
+      {
+        path: "registry/fujin/examples/felt-hero-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "terrain-hero-demo",
+    type: "registry:example",
+    registryDependencies: ["terrain-hero"],
+    files: [
+      {
+        path: "registry/fujin/examples/terrain-hero-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "toon-hero-demo",
+    type: "registry:example",
+    registryDependencies: ["toon-hero"],
+    files: [
+      {
+        path: "registry/fujin/examples/toon-hero-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "jelly-hero-demo",
+    type: "registry:example",
+    registryDependencies: ["jelly-hero"],
+    files: [
+      {
+        path: "registry/fujin/examples/jelly-hero-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "split-text-demo",
+    type: "registry:example",
+    registryDependencies: ["split-text"],
+    files: [
+      {
+        path: "registry/fujin/examples/split-text-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "rotating-text-demo",
+    type: "registry:example",
+    registryDependencies: ["rotating-text"],
+    files: [
+      {
+        path: "registry/fujin/examples/rotating-text-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "shiny-text-demo",
+    type: "registry:example",
+    registryDependencies: ["shiny-text"],
+    files: [
+      {
+        path: "registry/fujin/examples/shiny-text-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "decrypted-text-demo",
+    type: "registry:example",
+    registryDependencies: ["decrypted-text"],
+    files: [
+      {
+        path: "registry/fujin/examples/decrypted-text-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "orbit-button-demo",
+    type: "registry:example",
+    registryDependencies: ["orbit-button"],
+    files: [
+      {
+        path: "registry/fujin/examples/orbit-button-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "jelly-button-demo",
+    type: "registry:example",
+    registryDependencies: ["jelly-button"],
+    files: [
+      {
+        path: "registry/fujin/examples/jelly-button-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "value-cards-demo",
+    type: "registry:example",
+    registryDependencies: ["value-cards"],
+    files: [
+      {
+        path: "registry/fujin/examples/value-cards-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "advent-calendar-demo",
+    type: "registry:example",
+    registryDependencies: ["advent-calendar"],
+    files: [
+      {
+        path: "registry/fujin/examples/advent-calendar-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "particle-repulsion-demo",
+    type: "registry:example",
+    registryDependencies: ["particle-repulsion"],
+    files: [
+      {
+        path: "registry/fujin/examples/particle-repulsion-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "constellation-demo",
+    type: "registry:example",
+    registryDependencies: ["constellation"],
+    files: [
+      {
+        path: "registry/fujin/examples/constellation-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "cursor-trail-demo",
+    type: "registry:example",
+    registryDependencies: ["cursor-trail"],
+    files: [
+      {
+        path: "registry/fujin/examples/cursor-trail-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "cursor-spotlight-demo",
+    type: "registry:example",
+    registryDependencies: ["cursor-spotlight"],
+    files: [
+      {
+        path: "registry/fujin/examples/cursor-spotlight-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "magnetic-dot-grid-demo",
+    type: "registry:example",
+    registryDependencies: ["magnetic-dot-grid"],
+    files: [
+      {
+        path: "registry/fujin/examples/magnetic-dot-grid-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "fluid-cursor-demo",
+    type: "registry:example",
+    registryDependencies: ["fluid-cursor"],
+    files: [
+      {
+        path: "registry/fujin/examples/fluid-cursor-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ripple-cursor-demo",
+    type: "registry:example",
+    registryDependencies: ["ripple-cursor"],
+    files: [
+      {
+        path: "registry/fujin/examples/ripple-cursor-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "magnetic-button-demo",
+    type: "registry:example",
+    registryDependencies: ["magnetic-button"],
+    files: [
+      {
+        path: "registry/fujin/examples/magnetic-button-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "tilt-card-demo",
+    type: "registry:example",
+    registryDependencies: ["tilt-card"],
+    files: [
+      {
+        path: "registry/fujin/examples/tilt-card-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
 ]

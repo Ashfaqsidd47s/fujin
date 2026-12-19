@@ -1,0 +1,61 @@
+---
+title: Split Text
+description: Text that rises in word by word or letter by letter, each piece fading up out of a soft blur.
+component: split-text
+status: new
+---
+
+<ComponentPreview name="split-text-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/split-text
+```
+
+## Usage
+
+```tsx
+import { SplitText } from "@/components/split-text"
+```
+
+```tsx
+<SplitText
+  as="h1"
+  text={["Less busywork. ", { text: "More finished work.", className: "text-chart-1" }]}
+  trigger="mount"
+/>
+```
+
+## How it works
+
+The text is split into words (and, with `by="letters"`, letters inside
+words that never break). Pieces start hidden before the first paint, then
+each one fades in, rises a little and sharpens, `stagger` ms after the last.
+`trigger="view"` waits until the text scrolls into view; `"mount"` plays at
+once.
+
+Runs of text can carry their own classes, so one accent word keeps its
+colour while it animates with the rest.
+
+## Accessibility
+
+- Screen readers read the text once, from an `sr-only` copy. The animated
+  pieces are `aria-hidden`.
+- With `prefers-reduced-motion` the text shows still.
+
+## API Reference
+
+<TypeTable
+  type={{
+    text: { type: "string | (string | { text: string; className?: string })[]" },
+    by: { type: "\"words\" | \"letters\"", default: "\"words\"" },
+    as: { type: "\"span\" | \"p\" | \"h1\" | \"h2\" | \"h3\" | \"div\"", default: "\"span\"" },
+    trigger: { type: "\"view\" | \"mount\"", default: "\"view\"" },
+    delay: { type: "number", default: "0", description: "Ms before the first piece." },
+    stagger: { type: "number", description: "Ms between pieces: 60 for words, 24 for letters." },
+    duration: { type: "number", default: "800" },
+    blur: { type: "number", default: "8", description: "Px of blur each piece starts with." },
+    enabled: { type: "boolean", default: "true" },
+  }}
+/>

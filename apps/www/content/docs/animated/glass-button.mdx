@@ -1,0 +1,110 @@
+---
+title: Glass Button
+description: iOS-style glass buttons in two kinds, frosted glass and liquid glass that bends what is behind it, with a glass panel to group them.
+component: glass-button
+status: new
+---
+
+<ComponentPreview name="glass-button-demo" />
+
+Pick an option in each panel. Press and hold a liquid glass button, then
+drag a little.
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/glass-button
+```
+
+## Usage
+
+```tsx
+import { GlassButton, GlassPanel } from "@/components/glass-button"
+```
+
+```tsx
+<GlassPanel variant="liquid" role="group" aria-label="Model">
+  {models.map((m) => (
+    <GlassButton
+      key={m}
+      variant="liquid"
+      tone={m === model ? "solid" : "clear"}
+      aria-pressed={m === model}
+      onClick={() => setModel(m)}
+      className="w-full"
+    >
+      {m}
+    </GlassButton>
+  ))}
+</GlassPanel>
+```
+
+## Two kinds of glass
+
+| | Glass | Liquid glass |
+| --- | --- | --- |
+| Backdrop | Frosted: a heavy blur and more saturation | Nearly clear: the rim refracts it, a light blur |
+| Rim | A thin lit edge | A brighter edge, an inner glow and a standing glint |
+| Press | Gives a little (96%) and bounces back | Swells under the finger, leans after it as you drag, and wobbles back like jelly |
+
+Both have a shine that follows the pointer, and `tone="solid"` fills the
+button for the chosen option; the fill fades between tones.
+
+The refraction is an SVG displacement map drawn for each button's size and
+corners. Near the rim the backdrop is pulled in from further inside, the way a
+thick glass edge bends light, while the middle stays clear. `refraction`
+scales it; `0` turns it off.
+
+It runs in `backdrop-filter`, which only Chromium supports with SVG filters.
+In Safari and Firefox liquid glass falls back to a lighter frost with the
+same rim and press.
+
+## Over what?
+
+Glass needs something behind it. Put it over imagery, video or a gradient;
+on a flat colour it reads as a grey pill. Colours come from `--foreground`
+and `--background`, so wrap it in `.dark` for the iOS look (light glass, white
+labels) over dark or busy backgrounds.
+
+## Accessibility
+
+- It is a Base UI Button: a real `<button>` with Enter and Space, and a solid
+  focus ring outside the glass.
+- For a set of choices, use `aria-pressed` as in the demo, or a radio group.
+  The solid tone is only visual.
+- The glass layers are `aria-hidden` and ignore the pointer.
+- Check text contrast over your real background: it depends on what shows
+  through.
+- With `prefers-reduced-motion` there is no squish, lean or wobble.
+
+## API Reference
+
+### GlassButton
+
+<TypeTable
+  type={{
+    variant: { type: '"glass" | "liquid"', default: '"glass"' },
+    tone: {
+      type: '"clear" | "solid"',
+      default: '"clear"',
+      description: "Solid fills it, for the chosen option.",
+    },
+    size: { type: '"sm" | "md" | "lg"', default: '"md"' },
+    refraction: {
+      type: "number",
+      default: "1",
+      description: "How far liquid glass bends its backdrop; 0 turns it off.",
+    },
+  }}
+/>
+
+Takes every Base UI Button prop as well.
+
+### GlassPanel
+
+<TypeTable
+  type={{
+    variant: { type: '"glass" | "liquid"', default: '"glass"' },
+    refraction: { type: "number", default: "1" },
+  }}
+/>

@@ -1,0 +1,98 @@
+---
+title: Toon Hero
+description: A portfolio hero for a 3D character artist. A glossy vinyl-toy head, ray-marched live on the GPU, turns to follow the cursor, blinks, swings its chrome hoops and squashes when pressed.
+component: toon-hero
+status: new
+---
+
+<ComponentPreview name="toon-hero-demo" />
+
+Move the cursor anywhere over the hero: the head turns to follow, the eyes
+look a little further, and the hoops swing when it turns. Press the head to
+squash it.
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/toon-hero
+```
+
+It brings `motion-scene` and `cursor-kit`, which run the entrance, the chips'
+parallax and the head's loop.
+
+## Usage
+
+```tsx
+import { ToonHero } from "@/components/toon-hero"
+```
+
+```tsx
+<ToonHero
+  name="NOOR"
+  eyebrow="Noor Haddad · toy designer"
+  title="Soft toys, sharp ideas."
+  tools={["Maya", "Mudbox", "KeyShot"]}
+  stats={[
+    { value: 60, suffix: "+", label: "toys designed" },
+    { value: 8, label: "brands" },
+  ]}
+  badge="Booking spring 2027 · "
+/>
+```
+
+## The copy
+
+The eyebrow decrypts into place, the headline rises in letter by letter and
+ends on a word that keeps changing (`words`), the lead rises in word by
+word, "Available for work" has a glint, the reel button has a light running
+round its border and "Get in touch" leans toward the cursor. Pass your own
+`title` for a still headline.
+
+## The head
+
+- **Real 3D.** One fragment shader ray-marches the head from signed-distance
+  shapes: head, ears, nose, hair and bun, eyes, neck, hoodie and two chrome
+  hoops. A key light, a pink-purple rim light and a soft studio box light it,
+  so the vinyl and the chrome both read.
+- **It watches you.** The head turns toward the cursor anywhere in the hero
+  on springs, and the eyes track a little further. Away from the hero it
+  glances about on its own.
+- **Little life.** It blinks on its own clock (now and then twice), bobs
+  while idle, its hoops lag behind each turn and settle, and a press squashes
+  it like a stress toy.
+- **Clean edges.** The canvas stays transparent; edges are anti-aliased from
+  how close each ray came, so the glow behind shows through.
+
+Colours come from the theme: skin mixes `--chart-4` with `--destructive`,
+chrome is `--muted-foreground` toward white. Pass your own through
+`useToonHead` if you build your own section around it.
+
+## Accessibility
+
+- The head, the outlined name, the chips and the badge are `aria-hidden`.
+  The copy, buttons, availability and stats are real content.
+- With `prefers-reduced-motion` the head draws once, facing forward, and the
+  stats show their final values.
+- Squashing is decoration only and has no keyboard equivalent; nothing
+  depends on it.
+- Without WebGL2 a soft gradient orb stands in for the head.
+
+## API Reference
+
+<TypeTable
+  type={{
+    name: { type: "string", default: '"MILO"', description: "The outlined word behind the head." },
+    eyebrow: { type: "string", description: "Decrypts into place.", default: '"Milo Reyes · 3D character artist"' },
+    title: { type: "ReactNode", description: "Replaces the default animated headline." },
+    words: { type: "string[]", default: "[\"squeeze.\", \"collect.\", \"hug.\", \"animate.\"]", description: "The word that changes at the end of the default headline." },
+    description: { type: "string", description: "Rises in word by word." },
+    actions: { type: "ReactNode", description: "Replaces the two default buttons." },
+    tools: { type: "string[]", description: "Up to four chips round the head." },
+    stats: {
+      type: "{ value: number; suffix?: string; label: string }[]",
+      description: "Count up when seen. [] hides the row.",
+    },
+    badge: { type: "string", description: "Text round the spinning badge, about 28 characters." },
+    animated: { type: "boolean", default: "true" },
+  }}
+/>

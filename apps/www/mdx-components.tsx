@@ -6,6 +6,7 @@ import { TypeTable } from "fumadocs-ui/components/type-table"
 
 import { ComponentPreview } from "@/components/component-preview"
 import { ComponentSource } from "@/components/component-source"
+import { CursorShowcase } from "@/components/cursor-showcase"
 
 export function getMDXComponents(components?: MDXComponents): MDXComponents {
   return {
@@ -17,6 +18,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     TypeTable,
     ComponentPreview,
     ComponentSource,
+    CursorShowcase,
     ...components,
   }
 }

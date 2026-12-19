@@ -15,6 +15,45 @@ description: What changed in Fujin.
 - New: `laptop-film`. A hand-drawn laptop that plays a chaptered film of your
   own markup, with play, pause and chapters. Its Enter key grows the screen
   to fill the window.
+- New: `video-background`. A muted, looping video behind a hero or the whole
+  page that drifts as the cursor moves. It has a pause button and pauses off
+  screen.
+- New: Cursor Effects, nine effects that answer the cursor, with a live
+  showcase: `particle-repulsion`, `constellation`, `cursor-trail`,
+  `cursor-spotlight`, `magnetic-dot-grid`, `fluid-cursor` (WebGL2 fluid),
+  `ripple-cursor` (WebGL2 water), `magnetic-button` and `tilt-card`. They
+  share `cursor-kit`:
+  one pointer listener, loops that sleep off screen and at rest, adaptive
+  particle budgets, theme colours and reduced-motion support.
+- New: `glass-button`. iOS-style glass buttons in two kinds: frosted glass,
+  and liquid glass whose rim bends what is behind it and which swells, leans
+  and wobbles when pressed. With a matching `GlassPanel`.
+- New: `advent-calendar`. A desk calendar that opens a 24-door advent
+  calendar. The desk calendar flies to the middle, flips its pages to today
+  and pops, and the doors burst out of it into the grid. Each door can hold an
+  event: pressing the door sets it alight where you pressed, and the leaf
+  burns away with glowing edges, embers and smoke to show it; opening another
+  mends it, the burn playing backwards. It closes back
+  into the desk calendar on Escape, the close button or a click outside.
+- New: Motion Sections, whole landing-page sections that move.
+  `felt-hero` (a felt mascot and helper bot whose eyes follow the cursor),
+  `terrain-hero` (a living topographic map drawn on the GPU, with a hill that
+  rises under the cursor), `toon-hero` (a glossy 3D toy head, ray-marched
+  live, that turns to watch the cursor and squashes when pressed) and
+  `value-cards` (a bento of four benefits with live charts and a cursor
+  spotlight). They share `motion-scene`, a kit driven by data attributes.
+- New: Text Effects, `split-text`, `rotating-text`, `shiny-text` and
+  `decrypted-text`, on the `motion-text` lib. They need no CSS keyframes and
+  give screen readers the plain text once.
+- New: `orbit-button`. A button with one thin beam of light running round
+  its edge.
+- New: `jelly-hero`, a Motion Section with five see-through jellies
+  ray-marched on the GPU. They lean toward the cursor, jiggle when it rushes
+  past and squash and bounce when poked. Each one is a flavour: a poke
+  washes the hero in its colour from the click and its name lands huge
+  behind the copy.
+- New: `jelly-button`. A glossy jelly button that squashes when pressed and
+  wobbles back to rest.
 
 ## September 2026
 

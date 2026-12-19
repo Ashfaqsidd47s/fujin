@@ -1,0 +1,58 @@
+---
+title: Jelly Button
+description: A glossy button made of jelly. It squashes when pressed, springs back past its size and wobbles to rest.
+component: jelly-button
+status: new
+---
+
+<ComponentPreview name="jelly-button-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/jelly-button
+```
+
+## Usage
+
+```tsx
+import { JellyButton } from "@/components/jelly-button"
+```
+
+```tsx
+<JellyButton size="lg" jellyColor="var(--info)">
+  Squish me
+</JellyButton>
+```
+
+## How it works
+
+The look is all CSS on a Fujin `Button`: a body lit from the top, a soft
+glow inside the bottom edge, a wet shine across the top, a small glint and
+a shadow in the jelly's own colour.
+
+The motion is two springs, width and height, written to the button's
+`scale`. Pressing squashes it wider and shorter. Letting go flings it tall
+and thin, past its size, and it wobbles to rest. Space and Enter press it
+the same way, and a mouse coming over it sets off a small wobble. The loop
+runs only while it moves.
+
+## Accessibility
+
+- It is a normal `Button`, with the same role, focus ring and keyboard
+  behaviour.
+- The label is white. Pick a `jellyColor` deep enough for 4.5:1 contrast,
+  or mix a light colour toward black.
+- With `prefers-reduced-motion` it doesn't squash or wobble.
+
+## API Reference
+
+<TypeTable
+  type={{
+    jellyColor: { type: "string", default: "grape, from --info and --destructive", description: "Any CSS colour for the jelly." },
+    intensity: { type: "number", default: "1", description: "0-2. How far it squashes and wobbles." },
+    enabled: { type: "boolean", default: "true", description: "Off: a still, glossy button." },
+  }}
+/>
+
+It takes everything `Button` takes as well: `size`, `render`, `onClick` and so on.

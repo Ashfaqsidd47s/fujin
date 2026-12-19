@@ -1,0 +1,191 @@
+---
+title: Advent Calendar
+description: A desk calendar that opens a 24-door advent calendar with an event behind every door. Each door burns away from where you press it to show its event; the calendar closes back into the desk calendar.
+component: advent-calendar
+status: new
+---
+
+<ComponentPreview name="advent-calendar-demo" />
+
+Press the desk calendar, then open a door.
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/advent-calendar
+```
+
+## Usage
+
+```tsx
+import {
+  AdventCalendar,
+  AdventCalendarTrigger,
+} from "@/components/advent-calendar"
+```
+
+```tsx
+<AdventCalendar
+  title="Acme Advent"
+  description="One new template every day until Christmas Eve."
+  events={[
+    { day: 1, title: "Pricing page", time: "10:00", tag: "Release", tone: "success", href: "/templates/pricing" },
+    { day: 5, title: "Live build", time: "18:00", tag: "Live", tone: "destructive" },
+  ]}
+>
+  <AdventCalendarTrigger />
+</AdventCalendar>
+```
+
+`AdventCalendarTrigger` is a small desk calendar showing today, with the
+calendar's name and "Day 19 of 24" under it. `variant="pill"` makes it a
+compact button for a corner instead, and your own children replace both.
+
+## Events
+
+Each door can hold an event: a release, a talk, a stream. Doors before today
+show its title with a dot in its `tone`; locked doors only hint that
+something is there. Pressing an opened door (or today's) sets it alight where
+you pressed: the leaf scorches, catches and burns away in about a second,
+showing the time, the tag, the title, the description (on doors wide enough)
+and a link when the event has an `href`.
+
+One door is open at a time. Open another and the last one mends: its burn
+plays backwards, the hole closing in from its glowing edge while the char
+cools to a scorch and fades, until the door is whole again. Pressing an open
+door mends it too.
+
+The fire is drawn on a canvas copy of the leaf. It follows a noise field, so
+its edge is ragged and different every time: a white-hot rim, a charred band
+and a brown scorch. A second tongue of flame catches on the far side. Embers,
+sparks and smoke rise off the door over the page, and they light the doors
+around it while the fire is big.
+
+`doors="swing"` opens them on their hinge instead; the last one swings shut.
+
+```tsx
+type AdventEvent = {
+  day: number          // 1-24
+  title: string
+  time?: string        // shown as written, e.g. "18:00 CET"
+  description?: string
+  tag?: string         // e.g. "Live", "Release", "Workshop"
+  tone?: "default" | "info" | "success" | "warning" | "destructive"
+  href?: string
+}
+```
+
+## Opening
+
+Times are from the moment the dialog mounts:
+
+| When | What | How long |
+| --- | --- | --- |
+| 0 | The page behind dims and blurs | 600ms |
+| 0 | The desk calendar lifts off the trigger and lands in the middle | 560ms |
+| 600ms | Three pages flip up over the rings, ending on today | 380ms each |
+| 1.14s | It swells and pops | 480ms |
+| 1.16s | The doors burst out of it, tumble past their slot and land | 1.25s |
+| 2s | The panel fades in behind them; the header rises | 600ms |
+| ~2.5s | Each door's label prints, today first, rippling outwards | 400ms |
+
+`intro={false}` skips the desk calendar: the doors burst out of the middle
+straight away.
+
+## Closing
+
+Escape, the close button or a click outside the panel closes it. The panel
+shrinks into the trigger (to 14%, 340ms) and fades while the backdrop clears
+in 300ms, then the trigger's desk calendar fades back in where it landed. Focus
+goes back to the trigger. Setting `open` to `false` plays the same exit.
+
+## The doors
+
+- Days before today are open. Pressing one calls `onDoorSelect(day)` and, when
+  it has an event, burns it open.
+- Today is the light door with an arrow.
+- Later days are locked. They show a lock, say when they open, and shake when
+  pressed.
+- Door 24 is the Christmas Eve feature, two rows tall.
+- The card in the corner counts down to the next door: to midnight during
+  advent, or to December 1st before it starts.
+
+Dates are read on the client. Pin them with `today` (a day or a date) and
+`year` for previews:
+
+```tsx
+<AdventCalendar today={19} year={2026}>
+  <AdventCalendarTrigger />
+</AdventCalendar>
+```
+
+## Accessibility
+
+- It is a Base UI Dialog: focus moves in and stays in, the page behind is
+  inert and does not scroll, Escape closes it and focus returns to the trigger.
+- Each door has a name: "Day 19, today: Advent calendar", or "Day 20, opens
+  Sunday, December 20" for a locked one, which is also `aria-disabled`.
+- A door with an event is `aria-expanded` and controls its inside, which is
+  `inert` until the door is open.
+- The close button is 36px; it and the doors have solid focus rings.
+- A burnt door keeps its button, so focus and its ring stay where they were
+  and pressing it again closes the door.
+- With `prefers-reduced-motion` there is no intro and no fire: the panel and
+  backdrop only fade, in 200ms, and doors just open.
+- The fire is drawn on `aria-hidden` canvases that ignore the pointer.
+
+## API Reference
+
+<TypeTable
+  type={{
+    children: { type: "ReactNode", description: "The trigger." },
+    title: { type: "ReactNode", default: '"Advent Calendar"' },
+    description: {
+      type: "ReactNode",
+      default: '"A new door opens every day until Christmas Eve."',
+    },
+    eyebrow: { type: "ReactNode", default: '"December 1–24, <year>"' },
+    actions: {
+      type: "ReactNode",
+      description: "Buttons before the close button.",
+    },
+    events: { type: "AdventEvent[]", description: "What is behind each door." },
+    intro: {
+      type: "boolean",
+      default: "true",
+      description: "The desk calendar flies in, flips to today and pops.",
+    },
+    doors: {
+      type: '"burn" | "swing"',
+      default: '"burn"',
+      description: "How a door with an event opens.",
+    },
+    onDoorSelect: { type: "(day: number) => void" },
+    today: {
+      type: "number | Date",
+      description: "0 before advent, 1–24, 25 after. Defaults to the real date.",
+    },
+    year: { type: "number" },
+    open: { type: "boolean" },
+    defaultOpen: { type: "boolean", default: "false" },
+    onOpenChange: { type: "(open: boolean) => void" },
+    dark: { type: "boolean", default: "true" },
+    locale: { type: "string" },
+    labels: {
+      type: "Partial<{ close; countdown; allOpen; today; eve; trigger; view }>",
+    },
+  }}
+/>
+
+### AdventCalendarTrigger
+
+<TypeTable
+  type={{
+    variant: {
+      type: '"desk" | "pill"',
+      default: '"desk"',
+      description: "A desk calendar with a caption, or a compact pill.",
+    },
+    children: { type: "ReactNode", description: "Replaces the default content." },
+  }}
+/>

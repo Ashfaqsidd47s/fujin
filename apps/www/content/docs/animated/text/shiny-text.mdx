@@ -1,0 +1,48 @@
+---
+title: Shiny Text
+description: Text with a glint that sweeps across it now and then, like light over foil.
+component: shiny-text
+status: new
+---
+
+<ComponentPreview name="shiny-text-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/shiny-text
+```
+
+## Usage
+
+```tsx
+import { ShinyText } from "@/components/shiny-text"
+```
+
+```tsx
+<ShinyText className="[--shiny-glint:white]">Live from 2,400 field sensors</ShinyText>
+```
+
+## How it works
+
+The text is painted by a background gradient (base, glint, base) clipped to
+its letters. A Web Animation moves the gradient across, then rests before
+the next sweep. Set `--shiny-base` and `--shiny-glint` on the element to
+change the colours; they default to `--muted-foreground` and
+`--foreground`.
+
+## Accessibility
+
+- It is plain text; nothing is hidden or duplicated.
+- Check contrast against `--shiny-base`, the colour people see most of the
+  time.
+- With `prefers-reduced-motion` it shows in the base colour, still.
+
+## API Reference
+
+<TypeTable
+  type={{
+    speed: { type: "number", default: "3", description: "Seconds per sweep, pause included." },
+    animated: { type: "boolean", default: "true" },
+  }}
+/>

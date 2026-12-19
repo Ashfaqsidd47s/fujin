@@ -221,4 +221,96 @@ export const Index: Record<
     name: "laptop-film-demo",
     component: React.lazy(() => import("@/registry/fujin/examples/laptop-film-demo")),
   },
+  "video-background-demo": {
+    name: "video-background-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/video-background-demo")),
+  },
+  "glass-button-demo": {
+    name: "glass-button-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/glass-button-demo")),
+  },
+  "felt-hero-demo": {
+    name: "felt-hero-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/felt-hero-demo")),
+  },
+  "terrain-hero-demo": {
+    name: "terrain-hero-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/terrain-hero-demo")),
+  },
+  "toon-hero-demo": {
+    name: "toon-hero-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/toon-hero-demo")),
+  },
+  "jelly-hero-demo": {
+    name: "jelly-hero-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/jelly-hero-demo")),
+  },
+  "split-text-demo": {
+    name: "split-text-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/split-text-demo")),
+  },
+  "rotating-text-demo": {
+    name: "rotating-text-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/rotating-text-demo")),
+  },
+  "shiny-text-demo": {
+    name: "shiny-text-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/shiny-text-demo")),
+  },
+  "decrypted-text-demo": {
+    name: "decrypted-text-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/decrypted-text-demo")),
+  },
+  "orbit-button-demo": {
+    name: "orbit-button-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/orbit-button-demo")),
+  },
+  "jelly-button-demo": {
+    name: "jelly-button-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/jelly-button-demo")),
+  },
+  "value-cards-demo": {
+    name: "value-cards-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/value-cards-demo")),
+  },
+  "advent-calendar-demo": {
+    name: "advent-calendar-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/advent-calendar-demo")),
+  },
+  "particle-repulsion-demo": {
+    name: "particle-repulsion-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/particle-repulsion-demo")),
+  },
+  "constellation-demo": {
+    name: "constellation-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/constellation-demo")),
+  },
+  "cursor-trail-demo": {
+    name: "cursor-trail-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/cursor-trail-demo")),
+  },
+  "cursor-spotlight-demo": {
+    name: "cursor-spotlight-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/cursor-spotlight-demo")),
+  },
+  "magnetic-dot-grid-demo": {
+    name: "magnetic-dot-grid-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/magnetic-dot-grid-demo")),
+  },
+  "fluid-cursor-demo": {
+    name: "fluid-cursor-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/fluid-cursor-demo")),
+  },
+  "ripple-cursor-demo": {
+    name: "ripple-cursor-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/ripple-cursor-demo")),
+  },
+  "magnetic-button-demo": {
+    name: "magnetic-button-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/magnetic-button-demo")),
+  },
+  "tilt-card-demo": {
+    name: "tilt-card-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/tilt-card-demo")),
+  },
 }
