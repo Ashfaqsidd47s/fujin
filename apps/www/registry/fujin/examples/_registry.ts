@@ -563,4 +563,15 @@ export const examples: RegistryItemInput[] = [
       },
     ],
   },
+  {
+    name: "receipt-card-demo",
+    type: "registry:example",
+    registryDependencies: ["receipt-card", "button"],
+    files: [
+      {
+        path: "registry/fujin/examples/receipt-card-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
 ]

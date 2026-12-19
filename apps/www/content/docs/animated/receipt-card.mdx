@@ -1,0 +1,150 @@
+---
+title: Receipt Card
+description: A till receipt that prints out as it comes into view and gets stamped. It is also a window blind. Pull the bead chain on its roller and it rolls up to show what is behind it.
+component: receipt-card
+status: new
+---
+
+<ComponentPreview name="receipt-card-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/receipt-card
+```
+
+The motion runs on CSS transitions and one `requestAnimationFrame` loop, so
+there is no CSS file and no animation library to add.
+
+## Usage
+
+```tsx
+import { ReceiptCard } from "@/components/receipt-card"
+```
+
+```tsx
+<ReceiptCard
+  title="ACME"
+  description="Your team · every seat"
+  items={[
+    { label: "Unlimited projects", amount: "$0" },
+    { label: "SSO and audit log", amount: "$0" },
+    { label: "Priority support", amount: "$0" },
+  ]}
+  total="$0"
+  note="No card. No trial."
+  stamp={
+    <>
+      Free
+      <br />
+      for good
+    </>
+  }
+  behind={
+    <Button render={<a href="/signup" />} nativeButton={false}>
+      Start free
+    </Button>
+  }
+/>
+```
+
+## How it works
+
+1. **Print.** When 30% of the card scrolls into view, the receipt slides out
+   of its slot, the line items appear one by one, and the stamp lands on the
+   total. `print="mount"` starts straight away; `print={false}` shows it
+   already printed.
+2. **Tilt.** With a mouse or pen, the receipt leans toward the pointer.
+3. **Pull.** A bead chain hangs from the end of the roller. Drag the pull
+   down until it turns green and says "Let go", then release: the receipt
+   rolls up and shows `behind`. A tap, a click, Enter or Space pull it for
+   you. Pull again to bring it down.
+4. **The chain is simulated** bead by bead. It goes slack when lifted, swings
+   when thrown, jumps when the roller winds it back, and moves aside when the
+   mouse brushes past. The loop only runs while something moves.
+
+## Open state
+
+The receipt is uncontrolled by default. Control it to roll it from outside:
+
+```tsx
+const [open, setOpen] = React.useState(false)
+
+<ReceiptCard open={open} onOpenChange={setOpen} items={items} total="$0" behind={reveal} />
+<Button onClick={() => setOpen((o) => !o)}>
+  Roll it {open ? "down" : "up"}
+</Button>
+```
+
+## Headless
+
+The physics (`bead-chain.ts`) and the state (`use-receipt-card.ts`) hold no
+classNames. Build your own look with `useReceiptCard`:
+
+```tsx
+import { useReceiptCard } from "@/lib/receipt-card/use-receipt-card"
+
+const { rootRef, beadsRef, wheelRef, pullRef, ...receipt } = useReceiptCard({
+  print: "mount",
+})
+```
+
+- `rootRef` gets `--lift` (0 down, 1 up), `--tx`/`--ty` (tilt, -1 to 1) and
+  `data-live` once JS drives the lift.
+- `beadsRef` is a `<g>` with three paths: string, bead outline, bead fill.
+- `pullRef` is the pull button. Spread `receipt.pullHandlers` on it. Its
+  parent must sit on the end of the roller.
+
+## Accessibility
+
+- The pull is a real button. Tap, click, Enter or Space roll the receipt, so
+  dragging is never required (WCAG 2.5.7).
+- It is 48 × 58px with a solid focus ring, and has `aria-expanded` and
+  `aria-controls` pointing at the `behind` region.
+- Its accessible name, "Pull the chain to see behind the receipt", starts
+  with its visible text (WCAG 2.5.3). Change it with `labels.action`.
+- `behind` is `inert` while covered, so its links are not reached by Tab or
+  read out until the receipt rolls up.
+- `prefers-reduced-motion` turns off the chain simulation and the tilt.
+  Printing, stamping and rolling then happen without transitions.
+
+## API Reference
+
+<TypeTable
+  type={{
+    items: {
+      type: "{ label: ReactNode; amount: ReactNode }[]",
+      description: "Required. Printed one after another.",
+    },
+    total: { type: "ReactNode", description: "Required." },
+    totalLabel: { type: "ReactNode", default: '"Total"' },
+    title: { type: "ReactNode", description: "Shop name at the top." },
+    icon: { type: "ReactNode", description: "Shown before the title." },
+    description: { type: "ReactNode", description: "Line under the title." },
+    note: { type: "ReactNode", description: "Small print under the total." },
+    stamp: {
+      type: "ReactNode | null",
+      default: "null",
+      description: "Stamped over the total after printing.",
+    },
+    behind: {
+      type: "ReactNode",
+      description: "Shown when the receipt is rolled up.",
+    },
+    "open / defaultOpen / onOpenChange": {
+      type: "boolean / boolean / (open: boolean) => void",
+      default: "- / false / -",
+    },
+    print: { type: '"view" | "mount" | false', default: '"view"' },
+    tilt: { type: "boolean", default: "true" },
+    notice: {
+      type: "number | false",
+      default: "3200",
+      description: "Ms after printing before the chain sways once.",
+    },
+    labels: {
+      type: "Partial<{ pull: string; release: string; action: string }>",
+      default: '{ pull: "Pull", release: "Let go", action: "Pull the chain…" }',
+    },
+  }}
+/>

@@ -209,4 +209,8 @@ export const Index: Record<
     name: "otp-verify-card-demo",
     component: React.lazy(() => import("@/registry/fujin/examples/otp-verify-card-demo")),
   },
+  "receipt-card-demo": {
+    name: "receipt-card-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/receipt-card-demo")),
+  },
 }
