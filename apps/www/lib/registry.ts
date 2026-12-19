@@ -30,5 +30,7 @@ export async function getRegistryFileSource(name: string, index = 0) {
     .replaceAll("@/registry/fujin/components/", "@/components/")
     .replaceAll("@/registry/fujin/hooks/", "@/hooks/")
     .replaceAll("@/registry/fujin/lib/", "@/lib/")
+    // Blocks and animated items install their markup into components/.
+    .replace(/@\/registry\/fujin\/(?:blocks|animated)\/[^/"]+\//g, "@/components/")
     .replace(/^export default function (\w+)/m, "export function $1")
 }

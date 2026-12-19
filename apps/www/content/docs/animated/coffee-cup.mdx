@@ -1,0 +1,122 @@
+---
+title: Coffee Cup
+description: A takeaway cup with the visitor's name on it. It says hello and offers a tea or a coffee. Click it and it tips over, the name floats in the spilled foam, a cloth wipes it up, and a fresh cup lands.
+component: coffee-cup
+status: new
+---
+
+<ComponentPreview name="coffee-cup-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/coffee-cup
+```
+
+The motion runs on the Web Animations API, so there is no CSS to add.
+
+## Usage
+
+```tsx
+import { CoffeeCup } from "@/components/coffee-cup"
+```
+
+```tsx
+<CoffeeCup name={user?.firstName} />
+```
+
+Put it on the right of a surface: a spill runs left along the table, about
+three and a half cup-widths.
+
+## What it does
+
+1. **Hello.** 0.9s after it is in view, it hops, tips its lid like a hat and
+   greets the visitor by the time of day: "Good morning!", "Good evening!",
+   "Up late?". It offers a tea or a coffee. Coming back after 30 seconds gets
+   a "Welcome back".
+2. **Pour.** Pick a drink and a kettle pours it. The sleeve turns orange with
+   a leaf for tea, or stays green with a bean for coffee.
+3. **Spill.** Click the cup and over it goes. The lid flies, the drink splashes
+   and spreads with the name in its foam, then a cloth wipes it all away.
+4. **A fresh one.** A new cup drops in and the name is written on it with a
+   marker. If no name is known, the new cup asks for one first.
+
+## Names
+
+```tsx
+const [name, setName] = React.useState("")
+
+<CoffeeCup name={name} onNameChange={setName} fallbackName="Rahul" />
+```
+
+`name` is the visitor's first name, if you know it. Without one, the cup shows
+`fallbackName`, and after a spill it asks. The answer goes to `onNameChange`
+and stays on the cup. Nothing is stored or sent anywhere.
+
+## Beside a laptop
+
+The cup is made to stand on the desk next to [Laptop Film](/docs/animated/laptop-film).
+When it spills it sends a bubbling `fujin:bump` event, and the laptop jumps
+out of the way.
+
+```tsx
+<LaptopFilm chapters={chapters} aside={<CoffeeCup className="w-full" />} />
+```
+
+## Words
+
+Every string is in `labels`, for translation or your own voice:
+
+```tsx
+<CoffeeCup
+  greeting={(date) => ({ hi: "Hey", offer: "Something warm?" })}
+  labels={{
+    tea: "Chai",
+    coffee: "Filter coffee",
+    oops: ["Whoops!", "Again?!"],
+    served: (drink, name) => `Your ${drink}${name ? `, ${name}` : ""}.`,
+  }}
+/>
+```
+
+## Accessibility
+
+- The cup is a button, "Coffee for Rahul. Tip it over". Enter or Space spills
+  it like a click.
+- The greeting is a labelled group with two real buttons. It stays while it
+  is hovered or focused. Escape closes it and puts focus back on the cup.
+- The name question is a form with a visible label and
+  `autocomplete="given-name"`.
+- Spilled, served and a fresh cup are announced in a `role="status"` region.
+- Targets are 34px or larger with solid focus rings.
+- `prefers-reduced-motion` stops every animation. The bubbles still come and
+  go.
+
+## API Reference
+
+<TypeTable
+  type={{
+    name: { type: "string", description: "The visitor's first name." },
+    onNameChange: {
+      type: "(name: string) => void",
+      description: "The name typed in after a spill.",
+    },
+    fallbackName: { type: "string", default: '"You"' },
+    defaultDrink: { type: '"tea" | "coffee"', default: '"coffee"' },
+    onDrinkChange: { type: '(drink: "tea" | "coffee") => void' },
+    greet: { type: "boolean", default: "true" },
+    greeting: {
+      type: "(date: Date) => { hi: string; offer: string }",
+      description: "By the time of day by default.",
+    },
+    welcomeBack: {
+      type: "{ hi: string; offer: string }",
+      default: '{ hi: "Welcome back", offer: "Ready for a refill?" }',
+    },
+    labels: {
+      type: "Partial<CoffeeCupLabels>",
+      description:
+        "tea, coffee, oops[], fresh[], served(), askName, namePlaceholder, writeName, tipOver(), spilled().",
+    },
+  }}
+/>

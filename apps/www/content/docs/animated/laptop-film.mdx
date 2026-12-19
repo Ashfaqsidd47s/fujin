@@ -1,0 +1,127 @@
+---
+title: Laptop Film
+description: A hand-drawn laptop that plays a short film of your own screens, with play, pause, chapters and a clock. Press its Enter key and the screen grows to fill the window.
+component: laptop-film
+status: new
+---
+
+<ComponentPreview name="laptop-film-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/laptop-film
+```
+
+The motion runs on the Web Animations API, so there is no CSS to add.
+
+## Usage
+
+```tsx
+import { LaptopFilm } from "@/components/laptop-film"
+```
+
+```tsx
+<LaptopFilm
+  chapters={[
+    { title: "Import", url: "acme.com/new", content: <ImportScene /> },
+    { title: "Review", url: "acme.com/review", content: <ReviewScene /> },
+    { title: "Share", url: "acme.com/share", content: <ShareScene /> },
+  ]}
+  enter={{
+    href: "/signup",
+    label: "Enter: start free",
+    note: "Press Enter to start free",
+  }}
+/>
+```
+
+## It is not a video
+
+Each chapter is your own markup, moved by CSS animations. It stays sharp at
+any size, weighs next to nothing and follows your theme.
+
+- **Size scenes in `em`.** The screen's font size is 1.75% of its width, so
+  a scene sized in `em` scales with the laptop as one picture.
+- **Animate with CSS.** A chapter's `content` is mounted fresh each time it
+  starts, so its animations play from the top. Use delays with
+  `animation-fill-mode: backwards` to make things appear in turn. Pausing the
+  film pauses them too.
+
+```tsx
+<div
+  className="animate-in fade-in slide-in-from-bottom-[0.6em]"
+  style={{ animationDelay: "1.2s", animationFillMode: "backwards" }}
+>
+  Created 1 file
+</div>
+```
+
+## Playing
+
+The film plays while 45% of the screen is in view and stops when it is
+scrolled away. Each chapter lasts `chapterDuration` (6 seconds). The controls
+under the screen play, pause, jump to a chapter and restart. With reduced
+motion it waits for Play.
+
+## The Enter key
+
+Press the yellow key, or the Enter key on the keyboard while the laptop is in
+view and nothing else has focus. The keys light up outwards from it, the screen
+grows to fill the window, and then:
+
+- with `onEnter`, it runs. Use it for client-side routing:
+  `onEnter: () => router.push("/new")`.
+- with `href`, the browser goes there. The key is a real link, so Ctrl or
+  Cmd-click opens it in a new tab.
+- with neither, the grown screen shows `screen` and closes again.
+
+`keyboard: false` stops the physical Enter key from pressing it. `enter={false}`
+leaves the key off.
+
+## On the desk
+
+`aside` puts something on the desk at the laptop's bottom right, such as a
+[Coffee Cup](/docs/animated/coffee-cup). When the cup spills, the laptop
+hops.
+
+```tsx
+<LaptopFilm chapters={chapters} aside={<CoffeeCup className="w-full" />} />
+```
+
+## Accessibility
+
+- Play/pause, restart and one button per chapter are always there, so the
+  moving content can be stopped (WCAG 2.2.2). All are at least 24px with
+  solid focus rings.
+- The screen is decorative (`aria-hidden`). Each chapter's `caption`, or its
+  title, is announced as it starts. Don't put links or anything to read only
+  inside a scene.
+- The Enter key is a real link or button with its own name (`enter.label`).
+- `prefers-reduced-motion`: no autoplay, no key lights or hop, animations
+  inside chapters are off, and Enter goes straight to `onEnter` or `href`.
+
+## API Reference
+
+<TypeTable
+  type={{
+    chapters: {
+      type: "{ title: string; url?: string; caption?: string; content: ReactNode }[]",
+      description: "Required. One screen each.",
+    },
+    chapterDuration: { type: "number", default: "6000", description: "Ms." },
+    autoPlay: { type: "boolean", default: "true" },
+    onChapterChange: { type: "(index: number) => void" },
+    enter: {
+      type: "{ href?; onEnter?; label?; note?; screen?; keyboard? } | false",
+      default: "{}",
+    },
+    aside: {
+      type: "ReactNode",
+      description: "On the desk at the bottom right.",
+    },
+    labels: {
+      type: "Partial<{ play; pause; restart; chapter(index, title) }>",
+    },
+  }}
+/>
