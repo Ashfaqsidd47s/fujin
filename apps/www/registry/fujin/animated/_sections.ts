@@ -182,7 +182,7 @@ export const sections: RegistryItemInput[] = [
     needs: ["@fujin/cursor-kit", "@fujin/split-text", "@fujin/rotating-text", "@fujin/shiny-text", "@fujin/decrypted-text", "@fujin/orbit-button", "@fujin/magnetic-button"],
     fujin: {
       summary:
-        "Centred copy over a transparent WebGL2 canvas that draws anti-aliased contour lines of a domain-warped noise field (index line every fifth, fading where the copy sits). The cursor raises a hill the lines ring round, with a probe showing map coordinates; a sweep passes down the map. Optional site markers decrypt in on the map; three readings count up in a slim glass bar. Lines and accent come from `--success` and `--foreground`, the paper from `--background`.",
+        "A short eyebrow and a two-line, tongue-in-cheek headline (\"We fixed nothing. / It just wobbles now.\") centred over a transparent WebGL2 canvas that draws anti-aliased contour lines of a domain-warped noise field (index line every fifth, fading where the copy sits). The cursor raises a hill the lines ring round, with a probe showing map coordinates; a sweep passes down the map. Optional site markers decrypt in on the map; three readings count up in a slim glass bar. Lines and accent come from `--success` and `--foreground`, the paper from `--background`.",
       whenToUse: [
         "Landing pages for climate, agriculture, mapping, geodata or other nature-data products.",
         "A hero that should feel precise and calm rather than illustrated.",
@@ -305,6 +305,73 @@ export const sections: RegistryItemInput[] = [
       ],
       related: ["motion-scene", "cursor-kit", "felt-hero"],
       tokens: ["--chart-4", "--destructive", "--chart-1", "--success", "--muted-foreground", "--foreground"],
+    },
+  }),
+  sectionItem({
+    name: "jelly-hero",
+    title: "Jelly Hero",
+    description:
+      "A candy-bright hero with five see-through jellies, ray-marched live on the GPU: a gummy cube, a fluted pudding, a ring, a bean and a gumball. They lean toward the cursor and wobble back, jiggle when it rushes past, and squash and bounce when poked. Each is a flavour: a poke washes the hero in its colour from the click, its name lands huge behind the copy, and the glows, headline word and jelly button take it on.",
+    categories: ["hero", "marketing", "3d", "playful"],
+    lib: ["lib/jelly-hero/use-jelly-field.ts", "lib/jelly-hero/use-jelly-wash.ts"],
+    needs: ["@fujin/cursor-kit", "@fujin/split-text", "@fujin/shiny-text", "@fujin/jelly-button", "@fujin/magnetic-button"],
+    fujin: {
+      summary:
+        "Centred copy over a transparent WebGL2 canvas that ray-marches five jellies round the edges (bounding-sphere culled, so empty pixels are cheap). Each is shaded as gelatin: absorption by thickness along the refracted ray (thin edges pale, middles deep), light pooling in the lower rim, fresnel softbox reflections, two crisp highlights and a tinted shadow beneath. Soft-body springs per jelly: lean toward the cursor, jiggle from cursor speed, stretch on hover, squash on press, pop in on load. A poke also washes the section background in that jelly's colour, a circle growing from the click (`useJellyWash`, Web Animations on `clip-path`), swaps in its flavour name huge and tone on tone at the bottom (`useSwapIn`), and sets `--jelly-tone`, which the glows, the headline's second line (it also wobbles on each poke, `useJiggle`), the eyebrow dot and the jelly button follow. A fine grain sits over the warm cream base. The primary button is a `jelly-button`. Colours mix `--destructive`, `--success`, `--warning` and `--info`.",
+      whenToUse: [
+        "Playful consumer products, creative tools, kids' or food brands, motion and UI kits.",
+        "A hero that should invite people to touch it before they read.",
+      ],
+      whenNotToUse: [
+        "Serious, regulated or enterprise products: the candy look sets a playful tone.",
+        "Pages that already run another WebGL scene on screen: each ray-marches every frame while visible.",
+        "Dense copy: the jellies need the edges of the section free; keep the copy to two short lines, centred.",
+      ],
+      anatomy: `<JellyHero
+  eyebrow="…" title={…}                    // two lines by default
+  description="…" hint="…"                 // none by default
+  actions={<JellyButton>…</JellyButton>}   // defaults to two
+  colors={[cube, pudding, ring, bean, ball]}
+  flavors={["Strawberry", "Lime", …]} word="Jelly"
+  wash onPoke={(index) => …}               // the hero takes on the poked flavour
+  animated                                 // false: flat drops, no motion
+/>`,
+      props: [
+        { owner: "JellyHero", name: "title", type: "ReactNode", description: "Replaces the default two-line headline (letters rising in; the second line takes the flavour and wobbles on a poke)." },
+        { owner: "JellyHero", name: "eyebrow", type: "ReactNode", default: "\"Squish · poke a jelly\"", description: "The shining pill above the headline." },
+        { owner: "JellyHero", name: "description", type: "string", description: "A line under the headline, rising in word by word. None by default." },
+        { owner: "JellyHero", name: "actions", type: "ReactNode", description: "Replaces the jelly button and the outline button." },
+        { owner: "JellyHero", name: "hint", type: "ReactNode", description: "A small line under the buttons. None by default." },
+        { owner: "JellyHero", name: "colors", type: "string[]", description: "Five CSS colours, in order: cube, pudding, ring, bean, ball." },
+        { owner: "JellyHero", name: "flavors", type: "string[]", default: "[\"Strawberry\", \"Lime\", \"Blueberry\", \"Orange\", \"Grape\"]", description: "One name per jelly; the poked one shows huge behind the copy." },
+        { owner: "JellyHero", name: "word", type: "string", default: "\"Jelly\"", description: "The big word before any jelly is poked." },
+        { owner: "JellyHero", name: "wash", type: "boolean", default: "true", description: "Poking a jelly washes the background in its colour from the poke and switches the flavour. Off: pokes only squash." },
+        { owner: "JellyHero", name: "onPoke", type: "(index: number) => void", description: "Called when a jelly is poked: 0 cube, 1 pudding, 2 ring, 3 bean, 4 ball." },
+        { owner: "JellyHero", name: "animated", type: "boolean", default: "true", description: "Off: no 3D jellies (flat glossy drops from md up), entrance or text motion." },
+        { owner: "useJellyField", name: "intensity / speed", type: "number", default: "1", description: "How strongly they react to the cursor, and how fast they turn and bob on their own." },
+      ],
+      examples: [
+        {
+          title: "Your own copy and colours",
+          code: `<JellyHero
+  eyebrow="Gummi · design tokens that bounce"
+  title={<>Enterprise grade.<br />Kindergarten energy.</>}
+  colors={["#ff5f8f", "#9be15d", "#4f8bff", "#ff9a3c", "#a26bff"]}
+/>`,
+        },
+      ],
+      pitfalls: [
+        "The jellies need WebGL2. Without it (or with `animated={false}`) flat glossy drops stand in from `md` up, and the copy works as usual.",
+        "They sit round the edges at fixed spots of the canvas. Long titles or extra content in the middle can run under them; keep the copy block within `max-w-3xl`.",
+        "The ray-marcher runs at up to 1.5× pixel ratio over the whole section. Fine on laptops; on very weak GPUs pass `animated={false}`.",
+        "Poking a jelly (and its colour wash) is decoration only: it has no keyboard equivalent, so never hang behaviour that matters on `onPoke`.",
+      ],
+      a11y: [
+        "The jellies and the candy light are `aria-hidden`; the copy and buttons are real content.",
+        "Touch squashes a jelly only on a tap; a finger dragging over the hero is scrolling.",
+      ],
+      related: ["jelly-button", "toon-hero", "cursor-kit"],
+      tokens: ["--destructive", "--success", "--warning", "--info", "--background", "--muted-foreground"],
     },
   }),
   sectionItem({

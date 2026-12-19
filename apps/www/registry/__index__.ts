@@ -241,6 +241,10 @@ export const Index: Record<
     name: "toon-hero-demo",
     component: React.lazy(() => import("@/registry/fujin/examples/toon-hero-demo")),
   },
+  "jelly-hero-demo": {
+    name: "jelly-hero-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/jelly-hero-demo")),
+  },
   "split-text-demo": {
     name: "split-text-demo",
     component: React.lazy(() => import("@/registry/fujin/examples/split-text-demo")),
@@ -260,6 +264,10 @@ export const Index: Record<
   "orbit-button-demo": {
     name: "orbit-button-demo",
     component: React.lazy(() => import("@/registry/fujin/examples/orbit-button-demo")),
+  },
+  "jelly-button-demo": {
+    name: "jelly-button-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/jelly-button-demo")),
   },
   "value-cards-demo": {
     name: "value-cards-demo",

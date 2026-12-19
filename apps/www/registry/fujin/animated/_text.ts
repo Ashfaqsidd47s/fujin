@@ -256,4 +256,57 @@ const { ref } = useLoop<HTMLSpanElement>([{ rotate: "0deg" }, { rotate: "360deg"
       tokens: ["--chart-1", "--foreground"],
     },
   }),
+  {
+    name: "jelly-button",
+    type: "registry:block",
+    title: "Jelly Button",
+    description:
+      "A glossy button made of jelly. It squashes when pressed, springs back past its size and wobbles to rest; a small wobble greets the mouse on hover. Space and Enter squash it too.",
+    categories: ["animated", "buttons"],
+    registryDependencies: ["@fujin/utils", "@fujin/button", "@fujin/cursor-kit"],
+    files: [
+      { path: "registry/fujin/animated/jelly-button/jelly-button.tsx", type: "registry:component" },
+      { path: "registry/fujin/lib/jelly-button/use-jelly.ts", type: "registry:lib" },
+    ],
+    meta: {
+      links: { doc: "/docs/animated/jelly-button" },
+      fujin: {
+        status: "beta",
+        summary:
+          "A Fujin `Button` styled as jelly (a radial body lit from the top, an inner bottom glow, a wet shine and a glint, a coloured drop shadow) with `useJelly` driving two underdamped springs on its `scale`: press squashes it wider and shorter, release flings it tall and thin, then it wobbles to rest. The loop runs only while it moves.",
+        whenToUse: [
+          "A playful primary action: sign-up on a consumer landing page, add-to-cart, like.",
+          "Next to the Jelly Hero, or anywhere the brand is soft and friendly.",
+        ],
+        whenNotToUse: [
+          "Dense toolbars and forms: the wobble draws the eye every time.",
+          "Serious or destructive actions (delete, pay): the bounce reads as a toy.",
+        ],
+        anatomy: `<JellyButton size="lg" jellyColor="var(--info)" intensity={1}>
+  Squish me
+</JellyButton>`,
+        props: [
+          { owner: "JellyButton", name: "jellyColor", type: "string", default: "grape, from --info and --destructive", description: "Any CSS colour. Keep it deep enough for white text (4.5:1)." },
+          { owner: "JellyButton", name: "intensity", type: "number", default: "1", description: "0-2: how far it squashes and wobbles." },
+          { owner: "JellyButton", name: "enabled", type: "boolean", default: "true", description: "Off: a still, glossy button." },
+          { owner: "JellyButton", name: "…Button props", type: "ButtonProps", description: "Everything `Button` takes: `size`, `render`, `onClick`…" },
+        ],
+        pitfalls: [
+          "The motion writes the CSS `scale` property on the button; don't animate `scale` on it yourself (`transform` is free).",
+          "The label is white: a light `jellyColor` fails contrast. Mix light colours toward black.",
+          "It is rounded-full; for another radius pass it in `className`.",
+        ],
+        a11y: [
+          "It is a normal `Button`: same role, focus ring and keyboard behaviour; the shine and glint are `aria-hidden`.",
+          "`prefers-reduced-motion`: no squash or wobble, just the glossy look.",
+        ],
+        related: ["jelly-hero", "orbit-button", "magnetic-button"],
+        tokens: ["--info", "--destructive"],
+        editing: {
+          ui: ["components/jelly-button.tsx"],
+          logic: ["lib/jelly-button/use-jelly.ts"],
+        },
+      },
+    },
+  },
 ]

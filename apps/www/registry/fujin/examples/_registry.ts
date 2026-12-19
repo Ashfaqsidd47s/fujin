@@ -652,6 +652,17 @@ export const examples: RegistryItemInput[] = [
     ],
   },
   {
+    name: "jelly-hero-demo",
+    type: "registry:example",
+    registryDependencies: ["jelly-hero"],
+    files: [
+      {
+        path: "registry/fujin/examples/jelly-hero-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "split-text-demo",
     type: "registry:example",
     registryDependencies: ["split-text"],
@@ -702,6 +713,17 @@ export const examples: RegistryItemInput[] = [
     files: [
       {
         path: "registry/fujin/examples/orbit-button-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "jelly-button-demo",
+    type: "registry:example",
+    registryDependencies: ["jelly-button"],
+    files: [
+      {
+        path: "registry/fujin/examples/jelly-button-demo.tsx",
         type: "registry:example",
       },
     ],

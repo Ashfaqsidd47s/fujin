@@ -1,0 +1,94 @@
+---
+title: Jelly Hero
+description: A candy-bright hero with five see-through jellies, ray-marched live on the GPU. They lean toward the cursor, wobble back, and squash and bounce when poked, washing the background in their colour.
+component: jelly-hero
+status: new
+---
+
+<ComponentPreview name="jelly-hero-demo" />
+
+Move the cursor near a jelly and it leans toward you, then wobbles back
+when you leave. Sweep past quickly and it jiggles. Click one to squash it: the hero washes over in its colour from where you
+clicked, and its flavour name lands huge behind the copy.
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/jelly-hero
+```
+
+It brings `cursor-kit`, `motion-scene`, the text effects, the
+[Jelly Button](/docs/animated/jelly-button) and the
+[Magnetic Button](/docs/animated/cursor/magnetic-button).
+
+## Usage
+
+```tsx
+import { JellyHero } from "@/components/jelly-hero"
+```
+
+```tsx
+<JellyHero
+  eyebrow="Gummi · design tokens that bounce"
+  title={<>Enterprise grade.<br />Kindergarten energy.</>}
+/>
+```
+
+## The jellies
+
+- **Real gelatin light.** One fragment shader ray-marches a gummy cube, a
+  fluted pudding, a ring, a bean and a gumball. Light through each one is
+  absorbed by how much jelly it crosses along the refracted ray, so thin
+  edges glow pale and the middle goes deep. Light pools in the lower rim,
+  a softbox and two sharp highlights make the surface look wet, and a
+  tinted shadow floats beneath.
+- **See-through.** The canvas is transparent and the thin parts let the
+  page show through.
+- **Soft bodies.** Each jelly rides its own springs: it leans toward a
+  nearby cursor, gets shoved and jiggles when the cursor rushes past,
+  stretches up a little on hover, and squashes hard when pressed, bouncing
+  back past its shape. Its neighbours tremble too.
+- **Alive when idle.** They pop in one after another, bob, breathe and
+  turn slowly. The ridges of the pudding catch the light as it turns.
+- **Pick a flavour.** Every jelly is a flavour (Strawberry, Lime,
+  Blueberry, Orange, Grape). A poke washes the background in a tint of it,
+  a circle growing from the click until it covers the section, and the
+  flavour's name rises in huge, tone on tone, bleeding off the bottom.
+  The glows, the headline's second line, the eyebrow dot and the jelly
+  button all take on the colour, and the second line wobbles too. Poke another and it spreads over the last. Rename
+  them with `flavors`, turn it off with `wash={false}`, or listen with
+  `onPoke`.
+- **Cheap where empty.** Each pixel first checks the jellies' bounding
+  spheres; most of the section costs almost nothing.
+
+Colours come from the theme: berry from `--destructive`, lime from
+`--success` and `--warning`, blue from `--info`, orange and grape between
+them. Pass five of your own through `colors`.
+
+## Accessibility
+
+- The jellies and the candy light are `aria-hidden`. The copy and buttons
+  are real content.
+- With `prefers-reduced-motion` the jellies draw once, still, and the text
+  simply shows.
+- Poking a jelly is decoration only, with no keyboard equivalent; nothing
+  depends on it.
+- Without WebGL2, flat glossy drops stand in for the jellies.
+
+## API Reference
+
+<TypeTable
+  type={{
+    eyebrow: { type: "ReactNode", default: '"Squish · poke a jelly"', description: "The shining pill above the headline." },
+    title: { type: "ReactNode", description: "Replaces the default two lines, \"We fixed nothing. It just wobbles now.\"" },
+    description: { type: "string", description: "A line under the headline, rising in word by word. None by default." },
+    actions: { type: "ReactNode", description: "Replaces the two default buttons." },
+    hint: { type: "ReactNode", description: "A small line under the buttons. None by default." },
+    colors: { type: "string[]", description: "Five CSS colours: cube, pudding, ring, bean, ball." },
+    flavors: { type: "string[]", default: '["Strawberry", "Lime", "Blueberry", "Orange", "Grape"]', description: "One name per jelly; the poked one shows huge behind the copy." },
+    word: { type: "string", default: '"Jelly"', description: "The big word before any jelly is poked." },
+    wash: { type: "boolean", default: "true", description: "Poking a jelly washes the hero in its colour and switches the flavour. Off: pokes only squash." },
+    onPoke: { type: "(index: number) => void", description: "Called when a jelly is poked: 0 cube, 1 pudding, 2 ring, 3 bean, 4 ball." },
+    animated: { type: "boolean", default: "true" },
+  }}
+/>
