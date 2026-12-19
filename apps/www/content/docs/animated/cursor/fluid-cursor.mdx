@@ -1,0 +1,56 @@
+---
+title: Fluid Cursor
+description: "Ink in water on the GPU: the cursor stirs a real fluid simulation, leaving curling, fading trails of ink."
+component: fluid-cursor
+status: new
+---
+
+<ComponentPreview name="fluid-cursor-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/fluid-cursor
+```
+
+It brings `cursor-kit`, the engine every cursor effect shares. See
+[all nine effects](/docs/animated/cursor) with live controls.
+
+## Usage
+
+```tsx
+import { FluidCursor } from "@/components/fluid-cursor"
+```
+
+```tsx
+<section className="relative isolate">
+  <FluidCursor fade={0.9} curl={22} />
+  <YourContent />
+</section>
+```
+
+It is a layer: `absolute inset-0 -z-10`. Give its parent `relative isolate`
+and put your content after it. It never takes pointer events, so links and text
+on top keep working.
+
+## Behaviour
+
+- Reads the cursor from one shared listener on the window, inside an
+  animation frame: moving the mouse never re-renders React.
+- Pauses off screen and in background tabs, and sleeps when nothing moves.
+- Touch: a drag scrolls the page, so it only answers taps.
+- `prefers-reduced-motion`: no animation loop; it draws one still frame, or nothing.
+
+## API Reference
+
+<TypeTable
+  type={{
+    fade: { type: "number", default: "0.9" },
+    curl: { type: "number", default: "22" },
+    splat: { type: "number", default: "1" },
+    color: { type: "string", default: '"var(--foreground)"' },
+    intensity: { type: "number", default: "1", description: "0-2" },
+    speed: { type: "number", default: "1", description: "0-3" },
+    enabled: { type: "boolean", default: "true" },
+  }}
+/>

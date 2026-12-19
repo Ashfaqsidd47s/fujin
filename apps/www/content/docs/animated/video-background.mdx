@@ -1,0 +1,150 @@
+---
+title: Video Background
+description: A muted, looping video behind a hero or the whole page that drifts as the cursor moves. It fades in, has a pause button, and pauses when it is off screen.
+component: video-background
+status: new
+---
+
+<ComponentPreview name="video-background-demo" />
+
+Move the cursor over it.
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/video-background
+```
+
+## Usage
+
+```tsx
+import { VideoBackground } from "@/components/video-background"
+```
+
+```tsx
+<section className="relative isolate flex min-h-svh items-end p-10">
+  <VideoBackground src="/hero.mp4" poster="/hero.jpg" />
+  <h1 className="text-6xl text-white">Ship the parts, not the plumbing.</h1>
+</section>
+```
+
+The layer is `absolute inset-0 -z-10`. Give its parent `relative isolate`, so
+the video sits behind your content but in front of the parent's background.
+Put content after it as usual.
+
+## Follows the cursor
+
+As the mouse or pen moves over the layer's parent, the video drifts the other
+way, eased, and settles back to the centre when the pointer leaves. The video
+is scaled up a little so its edges never show.
+
+`parallax` sets how far it goes: `true` is 4% of its size, a number is your
+own percentage, `false` keeps it still. It is off on touch screens and with
+reduced motion.
+
+```tsx
+<VideoBackground src="/loop.mp4" parallax={8} />
+```
+
+## Pause button
+
+A round pause/play button sits in the bottom-right corner. What the visitor
+chooses sticks: once paused it stays paused. Rename it with `labels`, or hide
+it with `controls={false}` and offer your own pause through the hook's
+`toggle`.
+
+## Behind the whole page
+
+`fixed` pins it to the viewport instead of its parent.
+
+```tsx
+<VideoBackground fixed src="/loop.mp4" />
+<main className="relative">...</main>
+```
+
+## Full strength by default
+
+The video shows at 100% with nothing over it. When text on top is hard to
+read, darken it with `overlay` (0 to 1) rather than lowering the video's
+opacity. `grain` adds a film grain.
+
+```tsx
+<VideoBackground src="/loop.mp4" overlay={0.4} grain />
+```
+
+Check text against the brightest frame of the loop: it needs 4.5:1, or 3:1 for
+large headings.
+
+## Playing
+
+- It plays muted, looped and inline, which is what browsers need to autoplay.
+  Some still refuse (iOS low power, data saver); it then shows its poster or
+  first frame, so the design must work as a still.
+- It fades in over 1.2s once the first frame is ready. With a `poster` there
+  is no fade: the poster is already there.
+- It pauses while scrolled out of view and plays again when it returns
+  (`pauseOffscreen={false}` keeps it running).
+- With `prefers-reduced-motion` it waits on its first frame until the pause
+  button is pressed.
+- If the file fails to load, the video is hidden and the poster or the dark
+  background stays.
+
+## The file
+
+Keep the loop short (5–15s), with no audio track, under about 10MB. Serve it
+from a CDN that supports byte ranges.
+
+Make `src` an H.264 MP4 with its index at the front, so it plays everywhere and
+starts before it has fully downloaded:
+
+```bash
+ffmpeg -i hero.mov -c:v libx264 -crf 24 -preset slow -an -movflags +faststart hero.mp4
+```
+
+HEVC (`hvc1`) files only play where the device has a hardware decoder, so
+Firefox and many Chrome setups show nothing. Offer HEVC, AV1 or WebM first in
+`sources`, with a codecs type so other browsers skip them:
+
+```tsx
+<VideoBackground
+  src="/hero.mp4"
+  sources={[
+    { src: "/hero.av1.mp4", type: 'video/mp4; codecs="av01.0.05M.08"' },
+    { src: "/hero.webm", type: "video/webm" },
+  ]}
+/>
+```
+
+## Accessibility
+
+- The video is decoration: `aria-hidden` and out of the tab order. Don't let
+  the footage carry anything people need.
+- The pause button lets anyone stop the motion (WCAG 2.2.2). It is 36px with a
+  solid focus ring, and its name says what it does ("Pause background video").
+- Reduced motion stops it and the parallax, and it pauses off screen.
+
+## API Reference
+
+<TypeTable
+  type={{
+    src: { type: "string", description: "Required. An MP4 file." },
+    sources: {
+      type: "{ src: string; type: string }[]",
+      description: "Tried before `src`.",
+    },
+    poster: { type: "string" },
+    parallax: {
+      type: "boolean | number",
+      default: "true",
+      description: "How far it follows the cursor, in % (true = 4).",
+    },
+    controls: { type: "boolean", default: "true" },
+    labels: { type: "Partial<{ pause: string; play: string }>" },
+    overlay: { type: "number", default: "0", description: "0 to 1." },
+    grain: { type: "boolean", default: "false" },
+    fixed: { type: "boolean", default: "false" },
+    fit: { type: '"cover" | "contain"', default: '"cover"' },
+    position: { type: "string", default: '"center"' },
+    pauseOffscreen: { type: "boolean", default: "true" },
+  }}
+/>

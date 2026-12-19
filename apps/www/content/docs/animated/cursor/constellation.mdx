@@ -1,0 +1,57 @@
+---
+title: Constellation
+description: Drifting points linked by hairlines; near the cursor the links reach further and brighten, and the cursor joins in.
+component: constellation
+status: new
+---
+
+<ComponentPreview name="constellation-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/constellation
+```
+
+It brings `cursor-kit`, the engine every cursor effect shares. See
+[all nine effects](/docs/animated/cursor) with live controls.
+
+## Usage
+
+```tsx
+import { Constellation } from "@/components/constellation"
+```
+
+```tsx
+<section className="relative isolate">
+  <Constellation linkDistance={110} />
+  <YourContent />
+</section>
+```
+
+It is a layer: `absolute inset-0 -z-10`. Give its parent `relative isolate`
+and put your content after it. It never takes pointer events, so links and text
+on top keep working.
+
+## Behaviour
+
+- Reads the cursor from one shared listener on the window, inside an
+  animation frame: moving the mouse never re-renders React.
+- Pauses off screen and in background tabs, and sleeps when nothing moves.
+- Touch: a drag scrolls the page, so it only answers taps.
+- `prefers-reduced-motion`: no animation loop; it draws one still frame, or nothing.
+
+## API Reference
+
+<TypeTable
+  type={{
+    radius: { type: "number", default: "180" },
+    linkDistance: { type: "number", default: "110" },
+    density: { type: "number", default: "1" },
+    size: { type: "number", default: "1.3" },
+    color: { type: "string", default: '"var(--foreground)"' },
+    intensity: { type: "number", default: "1", description: "0-2" },
+    speed: { type: "number", default: "1", description: "0-3" },
+    enabled: { type: "boolean", default: "true" },
+  }}
+/>

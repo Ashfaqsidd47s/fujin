@@ -1,0 +1,26 @@
+---
+title: Cursor Effects
+description: Nine effects that answer the cursor, on one shared engine. Try each one live, tune it, and copy the code.
+---
+
+Every effect here reads the cursor from one shared listener, inside an
+animation frame, so moving the mouse never re-renders React. Each one pauses
+off screen and in background tabs, sleeps when nothing moves, scales its
+particle count to the device (and lowers it if frames run slow), follows your
+theme's colours, and respects `prefers-reduced-motion`.
+
+They never take pointer events: text, links and buttons on top keep working.
+On touch screens a finger scrolls, so the canvas effects answer taps and the
+hover effects stay still.
+
+<CursorShowcase />
+
+## Build your own
+
+The shared engine is its own item, `cursor-kit`. `useCursorCanvas` runs a
+canvas effect; `useCursorFrame` drives DOM transforms. Both handle sizing,
+sleeping, theme colours and reduced motion for you.
+
+```package-install
+npx shadcn@latest add @fujin/cursor-kit
+```

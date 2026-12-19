@@ -1,0 +1,16 @@
+{
+  "title": "Cursor Effects",
+  "defaultOpen": true,
+  "pages": [
+    "index",
+    "particle-repulsion",
+    "constellation",
+    "cursor-trail",
+    "cursor-spotlight",
+    "magnetic-dot-grid",
+    "fluid-cursor",
+    "ripple-cursor",
+    "magnetic-button",
+    "tilt-card"
+  ]
+}

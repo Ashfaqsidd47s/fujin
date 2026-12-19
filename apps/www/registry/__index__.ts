@@ -221,4 +221,52 @@ export const Index: Record<
     name: "laptop-film-demo",
     component: React.lazy(() => import("@/registry/fujin/examples/laptop-film-demo")),
   },
+  "video-background-demo": {
+    name: "video-background-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/video-background-demo")),
+  },
+  "glass-button-demo": {
+    name: "glass-button-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/glass-button-demo")),
+  },
+  "advent-calendar-demo": {
+    name: "advent-calendar-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/advent-calendar-demo")),
+  },
+  "particle-repulsion-demo": {
+    name: "particle-repulsion-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/particle-repulsion-demo")),
+  },
+  "constellation-demo": {
+    name: "constellation-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/constellation-demo")),
+  },
+  "cursor-trail-demo": {
+    name: "cursor-trail-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/cursor-trail-demo")),
+  },
+  "cursor-spotlight-demo": {
+    name: "cursor-spotlight-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/cursor-spotlight-demo")),
+  },
+  "magnetic-dot-grid-demo": {
+    name: "magnetic-dot-grid-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/magnetic-dot-grid-demo")),
+  },
+  "fluid-cursor-demo": {
+    name: "fluid-cursor-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/fluid-cursor-demo")),
+  },
+  "ripple-cursor-demo": {
+    name: "ripple-cursor-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/ripple-cursor-demo")),
+  },
+  "magnetic-button-demo": {
+    name: "magnetic-button-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/magnetic-button-demo")),
+  },
+  "tilt-card-demo": {
+    name: "tilt-card-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/tilt-card-demo")),
+  },
 }

@@ -1,0 +1,56 @@
+---
+title: Particle Repulsion
+description: A quiet field of dots that parts around the cursor and springs back into place, leaving a soft wake behind fast movement.
+component: particle-repulsion
+status: new
+---
+
+<ComponentPreview name="particle-repulsion-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/particle-repulsion
+```
+
+It brings `cursor-kit`, the engine every cursor effect shares. See
+[all nine effects](/docs/animated/cursor) with live controls.
+
+## Usage
+
+```tsx
+import { ParticleRepulsion } from "@/components/particle-repulsion"
+```
+
+```tsx
+<section className="relative isolate">
+  <ParticleRepulsion />
+  <YourContent />
+</section>
+```
+
+It is a layer: `absolute inset-0 -z-10`. Give its parent `relative isolate`
+and put your content after it. It never takes pointer events, so links and text
+on top keep working.
+
+## Behaviour
+
+- Reads the cursor from one shared listener on the window, inside an
+  animation frame: moving the mouse never re-renders React.
+- Pauses off screen and in background tabs, and sleeps when nothing moves.
+- Touch: a drag scrolls the page, so it only answers taps.
+- `prefers-reduced-motion`: no animation loop; it draws one still frame, or nothing.
+
+## API Reference
+
+<TypeTable
+  type={{
+    radius: { type: "number", default: "140" },
+    density: { type: "number", default: "1" },
+    size: { type: "number", default: "1.1" },
+    color: { type: "string", default: '"var(--foreground)"' },
+    intensity: { type: "number", default: "1", description: "0-2" },
+    speed: { type: "number", default: "1", description: "0-3" },
+    enabled: { type: "boolean", default: "true" },
+  }}
+/>

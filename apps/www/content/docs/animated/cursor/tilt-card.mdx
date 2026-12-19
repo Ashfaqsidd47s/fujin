@@ -1,0 +1,50 @@
+---
+title: Tilt Card
+description: A card that turns toward the cursor in 3D, with a glare that follows it and content that floats at its own depth.
+component: tilt-card
+status: new
+---
+
+<ComponentPreview name="tilt-card-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/tilt-card
+```
+
+It brings `cursor-kit`, the engine every cursor effect shares. See
+[all nine effects](/docs/animated/cursor) with live controls.
+
+## Usage
+
+```tsx
+import { TiltCard } from "@/components/tilt-card"
+```
+
+```tsx
+<TiltCard wrapperClassName="w-80" className="p-6">
+  <h3 data-depth="40">Floats above the card</h3>
+  <p data-depth="10">Closer to the surface</p>
+</TiltCard>
+```
+
+## Behaviour
+
+- Reads the cursor from one shared listener on the window, inside an
+  animation frame: moving the mouse never re-renders React.
+- Pauses off screen and in background tabs, and sleeps when nothing moves.
+- Touch: no movement; a finger is scrolling, not aiming.
+- `prefers-reduced-motion`: stays still.
+
+## API Reference
+
+<TypeTable
+  type={{
+    maxTilt: { type: "number", default: "8" },
+    scale: { type: "number", default: "1.02" },
+    glare: { type: "boolean", default: "true" },
+    wrapperClassName: { type: "string" },
+    enabled: { type: "boolean", default: "true" },
+  }}
+/>

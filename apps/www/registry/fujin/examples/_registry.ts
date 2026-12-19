@@ -596,4 +596,136 @@ export const examples: RegistryItemInput[] = [
       },
     ],
   },
+  {
+    name: "video-background-demo",
+    type: "registry:example",
+    registryDependencies: ["video-background"],
+    files: [
+      {
+        path: "registry/fujin/examples/video-background-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "glass-button-demo",
+    type: "registry:example",
+    registryDependencies: ["glass-button"],
+    files: [
+      {
+        path: "registry/fujin/examples/glass-button-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "advent-calendar-demo",
+    type: "registry:example",
+    registryDependencies: ["advent-calendar"],
+    files: [
+      {
+        path: "registry/fujin/examples/advent-calendar-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "particle-repulsion-demo",
+    type: "registry:example",
+    registryDependencies: ["particle-repulsion"],
+    files: [
+      {
+        path: "registry/fujin/examples/particle-repulsion-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "constellation-demo",
+    type: "registry:example",
+    registryDependencies: ["constellation"],
+    files: [
+      {
+        path: "registry/fujin/examples/constellation-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "cursor-trail-demo",
+    type: "registry:example",
+    registryDependencies: ["cursor-trail"],
+    files: [
+      {
+        path: "registry/fujin/examples/cursor-trail-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "cursor-spotlight-demo",
+    type: "registry:example",
+    registryDependencies: ["cursor-spotlight"],
+    files: [
+      {
+        path: "registry/fujin/examples/cursor-spotlight-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "magnetic-dot-grid-demo",
+    type: "registry:example",
+    registryDependencies: ["magnetic-dot-grid"],
+    files: [
+      {
+        path: "registry/fujin/examples/magnetic-dot-grid-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "fluid-cursor-demo",
+    type: "registry:example",
+    registryDependencies: ["fluid-cursor"],
+    files: [
+      {
+        path: "registry/fujin/examples/fluid-cursor-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ripple-cursor-demo",
+    type: "registry:example",
+    registryDependencies: ["ripple-cursor"],
+    files: [
+      {
+        path: "registry/fujin/examples/ripple-cursor-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "magnetic-button-demo",
+    type: "registry:example",
+    registryDependencies: ["magnetic-button"],
+    files: [
+      {
+        path: "registry/fujin/examples/magnetic-button-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "tilt-card-demo",
+    type: "registry:example",
+    registryDependencies: ["tilt-card"],
+    files: [
+      {
+        path: "registry/fujin/examples/tilt-card-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
 ]
