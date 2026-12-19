@@ -261,6 +261,10 @@ export const Index: Record<
     name: "decrypted-text-demo",
     component: React.lazy(() => import("@/registry/fujin/examples/decrypted-text-demo")),
   },
+  "typewriter-text-demo": {
+    name: "typewriter-text-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/typewriter-text-demo")),
+  },
   "orbit-button-demo": {
     name: "orbit-button-demo",
     component: React.lazy(() => import("@/registry/fujin/examples/orbit-button-demo")),

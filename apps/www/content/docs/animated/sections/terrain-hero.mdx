@@ -43,11 +43,17 @@ import { TerrainHero } from "@/components/terrain-hero"
 ## The copy
 
 The default headline rises in word by word and its accent word rotates
-(`words`); the eyebrow has a glint, the lead rises in word by word, the
+(`words`). It is a dry joke by default, "Zero bugs in every demo so far."
+There is no eyebrow or lead by default: pass `eyebrow` for a pill with a
+glint, and `description` for a lead that rises in word by word. The
 site markers you pass decrypt into place, the main button has a thin beam running round
-its edge and the second one leans toward the cursor. These are Fujin's
+its edge and the second one leans toward the cursor. Under them a deadpan
+one-liner types itself out after "Fun fact:" ("it's mostly trees.", "the
+moss has more uptime."), deletes itself and types the next.
+Pass your own with `quips` and `quipLead`, or `quips={[]}` to hide it. These are Fujin's
 [text effects](/docs/animated/text), [Orbit Button](/docs/animated/orbit-button)
-and [Magnetic Button](/docs/animated/cursor/magnetic-button). Pass your own
+and [Magnetic Button](/docs/animated/cursor/magnetic-button), plus the
+[Typewriter Text](/docs/animated/text/typewriter-text). Pass your own
 `title` for a still headline.
 
 ## The map
@@ -82,11 +88,13 @@ own map. Lines mix `--success` with `--foreground`.
 
 <TypeTable
   type={{
-    eyebrow: { type: "ReactNode", default: '"Live from 2,400 field sensors"' },
+    eyebrow: { type: "ReactNode", description: "A shining pill above the headline. None by default." },
     title: { type: "ReactNode", description: "Replaces the default animated headline." },
-    words: { type: "string[]", default: "[\"living\", \"growing\", \"breathing\", \"changing\"]", description: "The word that changes in the default headline." },
-    description: { type: "string", description: "Rises in word by word." },
+    words: { type: "string[]", default: "[\"demo\", \"standup\", \"roadmap\", \"keynote\"]", description: "The word that changes in the default headline." },
+    description: { type: "string", description: "A lead under the headline, rising in word by word. None by default." },
     actions: { type: "ReactNode", description: "Replaces the two default buttons." },
+    quips: { type: "string[]", description: "One-liners typed out in turn under the buttons. [] hides the line." },
+    quipLead: { type: "string", default: "\"Fun fact:\"", description: "The still words before the quips." },
     readings: {
       type: "{ label: string; value: number; decimals?: number; unit?: string; trend?: string }[]",
       description: "Up to three, in the glass bar. [] hides it.",

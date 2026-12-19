@@ -179,10 +179,10 @@ export const sections: RegistryItemInput[] = [
       "A hero for a nature or climate data product, on a living topographic map drawn on the GPU. Contour lines drift, a sensor sweep passes over them, and a hill rises under the cursor with a coordinate probe beside it. Live readings count up in a glass bar.",
     categories: ["hero", "marketing", "saas", "data", "background"],
     lib: ["lib/terrain-hero/use-terrain-field.ts"],
-    needs: ["@fujin/cursor-kit", "@fujin/split-text", "@fujin/rotating-text", "@fujin/shiny-text", "@fujin/decrypted-text", "@fujin/orbit-button", "@fujin/magnetic-button"],
+    needs: ["@fujin/cursor-kit", "@fujin/split-text", "@fujin/rotating-text", "@fujin/shiny-text", "@fujin/decrypted-text", "@fujin/typewriter-text", "@fujin/orbit-button", "@fujin/magnetic-button"],
     fujin: {
       summary:
-        "A short eyebrow and a two-line, tongue-in-cheek headline (\"We fixed nothing. / It just wobbles now.\") centred over a transparent WebGL2 canvas that draws anti-aliased contour lines of a domain-warped noise field (index line every fifth, fading where the copy sits). The cursor raises a hill the lines ring round, with a probe showing map coordinates; a sweep passes down the map. Optional site markers decrypt in on the map; three readings count up in a slim glass bar. Lines and accent come from `--success` and `--foreground`, the paper from `--background`.",
+        "Centred copy (with a deadpan one-liner typed out under the buttons) over a transparent WebGL2 canvas that draws anti-aliased contour lines of a domain-warped noise field (index line every fifth, fading where the copy sits). The cursor raises a hill the lines ring round, with a probe showing map coordinates; a sweep passes down the map. Optional site markers decrypt in on the map; three readings count up in a slim glass bar. Lines and accent come from `--success` and `--foreground`, the paper from `--background`.",
       whenToUse: [
         "Landing pages for climate, agriculture, mapping, geodata or other nature-data products.",
         "A hero that should feel precise and calm rather than illustrated.",
@@ -202,8 +202,9 @@ export const sections: RegistryItemInput[] = [
       props: [
         { owner: "TerrainHero", name: "title", type: "ReactNode", description: "Replaces the default headline (split text with a rotating word)." },
         { owner: "TerrainHero", name: "words", type: "string[]", description: "The rotating word in the default headline." },
-        { owner: "TerrainHero", name: "eyebrow / description", type: "ReactNode / string", description: "Eyebrow shines; the description rises in word by word." },
+        { owner: "TerrainHero", name: "eyebrow / description", type: "ReactNode / string", description: "Optional, none by default. The eyebrow pill shines; the description rises in word by word." },
         { owner: "TerrainHero", name: "actions", type: "ReactNode", description: "Replaces the two default buttons." },
+        { owner: "TerrainHero", name: "quips / quipLead", type: "string[] / string", default: "five jokes / \"Fun fact:\"", description: "One-liners typed out in turn under the buttons, after a still lead. `[]` hides the line." },
         { owner: "TerrainHero", name: "readings", type: "{ label; value; decimals?; unit?; trend? }[]", description: "Up to three, in the bar. Count up from 0 when seen. `[]` hides the bar." },
         { owner: "TerrainHero", name: "markers", type: "{ code; label }[]", description: "Up to two site tags on the map, from md up. None by default." },
         { owner: "TerrainHero", name: "density", type: "number", default: "22", description: "Contour lines across the height range, 8-40." },
@@ -317,7 +318,7 @@ export const sections: RegistryItemInput[] = [
     needs: ["@fujin/cursor-kit", "@fujin/split-text", "@fujin/shiny-text", "@fujin/jelly-button", "@fujin/magnetic-button"],
     fujin: {
       summary:
-        "Centred copy over a transparent WebGL2 canvas that ray-marches five jellies round the edges (bounding-sphere culled, so empty pixels are cheap). Each is shaded as gelatin: absorption by thickness along the refracted ray (thin edges pale, middles deep), light pooling in the lower rim, fresnel softbox reflections, two crisp highlights and a tinted shadow beneath. Soft-body springs per jelly: lean toward the cursor, jiggle from cursor speed, stretch on hover, squash on press, pop in on load. A poke also washes the section background in that jelly's colour, a circle growing from the click (`useJellyWash`, Web Animations on `clip-path`), swaps in its flavour name huge and tone on tone at the bottom (`useSwapIn`), and sets `--jelly-tone`, which the glows, the headline's second line (it also wobbles on each poke, `useJiggle`), the eyebrow dot and the jelly button follow. A fine grain sits over the warm cream base. The primary button is a `jelly-button`. Colours mix `--destructive`, `--success`, `--warning` and `--info`.",
+        "A short eyebrow and a two-line, tongue-in-cheek headline (\"We fixed nothing. / It just wobbles now.\") centred over a transparent WebGL2 canvas that ray-marches five jellies round the edges (bounding-sphere culled, so empty pixels are cheap). Each is shaded as gelatin: absorption by thickness along the refracted ray (thin edges pale, middles deep), light pooling in the lower rim, fresnel softbox reflections, two crisp highlights and a tinted shadow beneath. Soft-body springs per jelly: lean toward the cursor, jiggle from cursor speed, stretch on hover, squash on press, pop in on load. A poke also washes the section background in that jelly's colour, a circle growing from the click (`useJellyWash`, Web Animations on `clip-path`), swaps in its flavour name huge and tone on tone at the bottom (`useSwapIn`), and sets `--jelly-tone`, which the glows, the headline's second line (it also wobbles on each poke, `useJiggle`), the eyebrow dot and the jelly button follow. A fine grain sits over the warm cream base. The primary button is a `jelly-button`. Colours mix `--destructive`, `--success`, `--warning` and `--info`.",
       whenToUse: [
         "Playful consumer products, creative tools, kids' or food brands, motion and UI kits.",
         "A hero that should invite people to touch it before they read.",

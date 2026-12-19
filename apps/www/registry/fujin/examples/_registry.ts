@@ -707,6 +707,17 @@ export const examples: RegistryItemInput[] = [
     ],
   },
   {
+    name: "typewriter-text-demo",
+    type: "registry:example",
+    registryDependencies: ["typewriter-text"],
+    files: [
+      {
+        path: "registry/fujin/examples/typewriter-text-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "orbit-button-demo",
     type: "registry:example",
     registryDependencies: ["orbit-button"],

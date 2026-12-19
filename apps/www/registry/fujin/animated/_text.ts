@@ -66,7 +66,7 @@ export const text: RegistryItemInput[] = [
       "Hooks behind the text effects: reveal pieces in turn, rotate words letter by letter, decrypt text into place, and loop any Web Animation. No CSS keyframes needed.",
     categories: ["animated", "text"],
     registryDependencies: ["@fujin/cursor-kit"],
-    files: ["split.ts", "use-reveal.ts", "use-rotate.ts", "use-decrypt.ts", "use-loop.ts"].map(
+    files: ["split.ts", "use-reveal.ts", "use-rotate.ts", "use-decrypt.ts", "use-typewriter.ts", "use-loop.ts"].map(
       (file) => ({ path: `registry/fujin/lib/motion-text/${file}`, type: "registry:lib" as const })
     ),
     meta: {
@@ -86,7 +86,7 @@ const { ref } = useLoop<HTMLSpanElement>([{ rotate: "0deg" }, { rotate: "360deg"
           "`useDecrypt` writes `textContent` directly. Point it at an element with no React children, and keep the real text for screen readers elsewhere.",
         ],
         a11y: QUIET,
-        related: ["split-text", "rotating-text", "shiny-text", "decrypted-text", "orbit-button"],
+        related: ["split-text", "rotating-text", "shiny-text", "decrypted-text", "typewriter-text", "orbit-button"],
         editing: { logic: ["lib/motion-text/"] },
       },
     },
@@ -217,6 +217,45 @@ const { ref } = useLoop<HTMLSpanElement>([{ rotate: "0deg" }, { rotate: "360deg"
       ],
       pitfalls: ["Use a monospace font (`font-mono`) so the width holds while it scrambles."],
       a11y: ["Screen readers get the real text from an `sr-only` copy; the scramble is `aria-hidden`."],
+      tokens: [],
+    },
+  }),
+  textItem({
+    name: "typewriter-text",
+    title: "Typewriter Text",
+    description:
+      "Text that types itself line after line: each line is typed with a slightly human rhythm, held, deleted and followed by the next, with a blinking caret. Nothing around it moves.",
+    lib: ["use-typewriter.ts", "use-loop.ts"],
+    doc: "/docs/animated/text/typewriter-text",
+    fujin: {
+      summary:
+        "Types `lines` into an `aria-hidden` span one character at a time (uneven by a little, a beat longer after punctuation), holds each line for `pause`, deletes it and types the next. An invisible copy of the longest line reserves the width, so centred text around it stays put. A thin caret blinks with a Web Animation. Writes the DOM directly; React doesn't re-render per character.",
+      whenToUse: [
+        "A playful aside or punchline under a hero: \"Fun fact: it's mostly trees.\"",
+        "A terminal or chat feel for a short line.",
+      ],
+      whenNotToUse: [
+        "Anything people must read: each line is only there for a few seconds. Screen readers get the first line only.",
+        "Long lines: typing more than about 40 characters makes people wait.",
+      ],
+      anatomy: `<p>
+  Fun fact: <TypewriterText lines={["it's mostly trees.", "the owls never signed the NDA."]} />
+</p>`,
+      props: [
+        { owner: "TypewriterText", name: "lines", type: "string[]", description: "Typed one after another." },
+        { owner: "TypewriterText", name: "typeSpeed / deleteSpeed", type: "number", default: "48 / 22", description: "Ms per character." },
+        { owner: "TypewriterText", name: "pause", type: "number", default: "2200", description: "Ms a finished line stays." },
+        { owner: "TypewriterText", name: "delay", type: "number", default: "0", description: "Ms before the first character." },
+        { owner: "TypewriterText", name: "loop", type: "boolean", default: "true", description: "Off: stops on the last line." },
+        { owner: "TypewriterText", name: "trigger", type: "\"view\" | \"mount\"", default: "\"view\"", description: "When it starts." },
+        { owner: "TypewriterText", name: "cursor / cursorClassName", type: "boolean / string", default: "true", description: "The blinking caret and its classes; it takes the text colour by default." },
+      ],
+      pitfalls: [
+        "The width is reserved for the longest line. One very long line leaves a gap after the short ones; keep them similar.",
+        "It is `inline-grid`: inside a flex row give it room, or it can shrink.",
+      ],
+      a11y: ["Screen readers get the first line from an `sr-only` copy; the typing and the caret are `aria-hidden`."],
+      related: ["rotating-text", "decrypted-text", "motion-text"],
       tokens: [],
     },
   }),

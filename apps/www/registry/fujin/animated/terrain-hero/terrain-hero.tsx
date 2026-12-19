@@ -9,6 +9,7 @@ import { OrbitButton } from "@/registry/fujin/animated/orbit-button/orbit-button
 import { RotatingText } from "@/registry/fujin/animated/rotating-text/rotating-text"
 import { ShinyText } from "@/registry/fujin/animated/shiny-text/shiny-text"
 import { SplitText } from "@/registry/fujin/animated/split-text/split-text"
+import { TypewriterText } from "@/registry/fujin/animated/typewriter-text/typewriter-text"
 import { useMotionScene } from "@/registry/fujin/lib/motion-scene/use-motion-scene"
 import { useTerrainField } from "@/registry/fujin/lib/terrain-hero/use-terrain-field"
 import { cn } from "@/registry/fujin/lib/utils"
@@ -29,14 +30,20 @@ export type TerrainHeroMarker = {
 }
 
 type TerrainHeroProps = Omit<React.ComponentProps<"section">, "title"> & {
+  /** A shining pill above the headline. None by default. */
   eyebrow?: React.ReactNode
   /** Replaces the default animated headline. */
   title?: React.ReactNode
   /** The word that changes in the default headline. */
   words?: string[]
+  /** A line under the headline. None by default. */
   description?: string
   /** Buttons under the copy. Defaults to two. */
   actions?: React.ReactNode
+  /** One-liners typed out in turn under the buttons. `[]` hides the line. */
+  quips?: string[]
+  /** The still words before the quips. */
+  quipLead?: string
   /** Up to three readings in the bar at the bottom. `[]` hides it. */
   readings?: TerrainHeroReading[]
   /** Up to two site markers pinned on the map, from md up. None by default. */
@@ -55,7 +62,15 @@ const READINGS: TerrainHeroReading[] = [
   { label: "Soil carbon", value: 2.1, decimals: 1, unit: "t/ha" },
 ]
 
-const WORDS = ["living", "growing", "breathing", "changing"]
+const WORDS = ["demo", "standup", "roadmap", "keynote"]
+
+const QUIPS = [
+  "it's mostly trees.",
+  "the moss has more uptime.",
+  "we can't make it rain.",
+  "the owls skipped the NDA.",
+  "it's to scale. Emotionally.",
+]
 
 const PLACES = [
   { className: "top-[7%] left-[5%]", depth: 0.35 },
@@ -63,11 +78,13 @@ const PLACES = [
 ]
 
 function TerrainHero({
-  eyebrow = "Live from 2,400 field sensors",
+  eyebrow,
   title,
   words = WORDS,
-  description = "Satellite, soil and sound data in one calm feed.",
+  description,
   actions,
+  quips = QUIPS,
+  quipLead = "Fun fact:",
   readings = READINGS,
   markers = [],
   density = 22,
@@ -159,16 +176,18 @@ function TerrainHero({
       })}
 
       <div data-slot="terrain-hero-copy" className="relative mx-auto max-w-4xl text-center">
-        <p
-          data-enter="0"
-          className="mb-6 inline-flex items-center gap-2 rounded-full bg-background/70 px-3 py-1.5 text-xs font-medium shadow-sm ring-1 ring-foreground/8 backdrop-blur-md"
-        >
-          <span aria-hidden className="relative flex size-2">
-            <span data-pulse className="absolute inset-0 rounded-full bg-success" />
-            <span className="relative size-2 rounded-full bg-success" />
-          </span>
-          <ShinyText animated={animated}>{eyebrow}</ShinyText>
-        </p>
+        {eyebrow ? (
+          <p
+            data-enter="0"
+            className="mb-6 inline-flex items-center gap-2 rounded-full bg-background/70 px-3 py-1.5 text-xs font-medium shadow-sm ring-1 ring-foreground/8 backdrop-blur-md"
+          >
+            <span aria-hidden className="relative flex size-2">
+              <span data-pulse className="absolute inset-0 rounded-full bg-success" />
+              <span className="relative size-2 rounded-full bg-success" />
+            </span>
+            <ShinyText animated={animated}>{eyebrow}</ShinyText>
+          </p>
+        ) : null}
         <h1
           data-enter={title ? "1" : undefined}
           className={cn(
@@ -182,7 +201,7 @@ function TerrainHero({
             // Two fixed lines: only the second one glides as the word changes.
             <>
               <SplitText
-                text="Read the pulse of every"
+                text="Zero bugs in every"
                 trigger="mount"
                 delay={200}
                 enabled={animated}
@@ -195,22 +214,24 @@ function TerrainHero({
                   animated={animated}
                   className="text-(--terrain-accent)"
                 />{" "}
-                <SplitText text="place." trigger="mount" delay={520} enabled={animated} />
+                <SplitText text="so far." trigger="mount" delay={520} enabled={animated} />
               </span>
             </>
           )}
         </h1>
-        <SplitText
-          as="p"
-          text={description}
-          trigger="mount"
-          delay={650}
-          stagger={18}
-          blur={4}
-          enabled={animated}
-          className="mx-auto mt-6 max-w-md text-base leading-relaxed text-pretty text-muted-foreground md:text-lg"
-        />
-        <div data-enter="3" className="mt-9 flex flex-wrap justify-center gap-3">
+        {description ? (
+          <SplitText
+            as="p"
+            text={description}
+            trigger="mount"
+            delay={650}
+            stagger={18}
+            blur={4}
+            enabled={animated}
+            className="mx-auto mt-6 max-w-md text-base leading-relaxed text-pretty text-muted-foreground md:text-lg"
+          />
+        ) : null}
+        <div data-enter="3" className="mt-10 flex flex-wrap justify-center gap-3">
           {actions ?? (
             <>
               <OrbitButton
@@ -236,6 +257,22 @@ function TerrainHero({
             </>
           )}
         </div>
+        {quips.length ? (
+          <p
+            data-enter="4"
+            data-slot="terrain-hero-quip"
+            className="mt-6 text-sm text-muted-foreground"
+          >
+            {quipLead}{" "}
+            <TypewriterText
+              lines={quips}
+              delay={1400}
+              enabled={animated}
+              className="font-mono text-[0.8125rem] text-foreground/80"
+              cursorClassName="bg-(--terrain-accent)"
+            />
+          </p>
+        ) : null}
       </div>
 
       {readings.length ? (
