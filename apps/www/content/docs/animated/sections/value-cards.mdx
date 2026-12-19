@@ -1,0 +1,73 @@
+---
+title: Value Cards
+description: A SaaS value section in a bento grid. Four cards with small live charts that animate in when seen, numbers that count up, and a spotlight border that follows the cursor.
+component: value-cards
+status: new
+---
+
+<ComponentPreview name="value-cards-demo" />
+
+Scroll it into view to see the cards rise in and their charts draw, then
+move the cursor across the grid: each card's edge and fill light up where
+you point.
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/value-cards
+```
+
+## Usage
+
+```tsx
+import { ValueCards } from "@/components/value-cards"
+```
+
+```tsx
+<ValueCards
+  eyebrow="Why finance teams pick Ledgerly"
+  title="Close the books in days, not weeks."
+  cards={[
+    { value: 3, suffix: "×", title: "faster month-end close" },
+    { value: 14, suffix: " h", title: "saved per accountant, monthly" },
+    { title: "ledger for every entity" },
+    { value: 99.9, decimals: 1, suffix: "%", title: "uptime, audited yearly" },
+  ]}
+  checks={["SSO and SCIM", "Approvals by role", "Full audit trail"]}
+/>
+```
+
+## The cards
+
+1. **Speed** (wide): twelve bars grow, before in grey and after in the accent.
+2. **Time**: two rings fill to their share.
+3. **One source**: lines draw from a hub to five nodes, then packets flow
+   along them for as long as the card is on screen.
+4. **Security** (wide): a shield draws itself, its check follows, and the
+   points rise in.
+
+Each card's number counts up from 0 when seen. The charts are pictures, not
+data; they stay the same whatever numbers you pass.
+
+## Accessibility
+
+- Card titles are `h3`s under the section's `h2`. The charts are
+  `aria-hidden`; numbers and copy are real text.
+- With `prefers-reduced-motion` the cards show complete: charts drawn,
+  final numbers, no glow.
+
+## API Reference
+
+<TypeTable
+  type={{
+    eyebrow: { type: "ReactNode" },
+    title: { type: "ReactNode" },
+    description: { type: "ReactNode" },
+    cards: {
+      type: "Partial<{ value: number; decimals?: number; suffix?: string; title: string; description: string }>[]",
+      description: "Four slots, in order: speed, time, one source, security.",
+    },
+    checks: { type: "string[]", description: "Points on the security card." },
+    animated: { type: "boolean", default: "true" },
+  }}
+/>

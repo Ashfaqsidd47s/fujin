@@ -229,6 +229,42 @@ export const Index: Record<
     name: "glass-button-demo",
     component: React.lazy(() => import("@/registry/fujin/examples/glass-button-demo")),
   },
+  "felt-hero-demo": {
+    name: "felt-hero-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/felt-hero-demo")),
+  },
+  "terrain-hero-demo": {
+    name: "terrain-hero-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/terrain-hero-demo")),
+  },
+  "toon-hero-demo": {
+    name: "toon-hero-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/toon-hero-demo")),
+  },
+  "split-text-demo": {
+    name: "split-text-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/split-text-demo")),
+  },
+  "rotating-text-demo": {
+    name: "rotating-text-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/rotating-text-demo")),
+  },
+  "shiny-text-demo": {
+    name: "shiny-text-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/shiny-text-demo")),
+  },
+  "decrypted-text-demo": {
+    name: "decrypted-text-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/decrypted-text-demo")),
+  },
+  "orbit-button-demo": {
+    name: "orbit-button-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/orbit-button-demo")),
+  },
+  "value-cards-demo": {
+    name: "value-cards-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/value-cards-demo")),
+  },
   "advent-calendar-demo": {
     name: "advent-calendar-demo",
     component: React.lazy(() => import("@/registry/fujin/examples/advent-calendar-demo")),

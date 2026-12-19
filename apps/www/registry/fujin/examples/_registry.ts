@@ -619,6 +619,105 @@ export const examples: RegistryItemInput[] = [
     ],
   },
   {
+    name: "felt-hero-demo",
+    type: "registry:example",
+    registryDependencies: ["felt-hero"],
+    files: [
+      {
+        path: "registry/fujin/examples/felt-hero-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "terrain-hero-demo",
+    type: "registry:example",
+    registryDependencies: ["terrain-hero"],
+    files: [
+      {
+        path: "registry/fujin/examples/terrain-hero-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "toon-hero-demo",
+    type: "registry:example",
+    registryDependencies: ["toon-hero"],
+    files: [
+      {
+        path: "registry/fujin/examples/toon-hero-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "split-text-demo",
+    type: "registry:example",
+    registryDependencies: ["split-text"],
+    files: [
+      {
+        path: "registry/fujin/examples/split-text-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "rotating-text-demo",
+    type: "registry:example",
+    registryDependencies: ["rotating-text"],
+    files: [
+      {
+        path: "registry/fujin/examples/rotating-text-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "shiny-text-demo",
+    type: "registry:example",
+    registryDependencies: ["shiny-text"],
+    files: [
+      {
+        path: "registry/fujin/examples/shiny-text-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "decrypted-text-demo",
+    type: "registry:example",
+    registryDependencies: ["decrypted-text"],
+    files: [
+      {
+        path: "registry/fujin/examples/decrypted-text-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "orbit-button-demo",
+    type: "registry:example",
+    registryDependencies: ["orbit-button"],
+    files: [
+      {
+        path: "registry/fujin/examples/orbit-button-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "value-cards-demo",
+    type: "registry:example",
+    registryDependencies: ["value-cards"],
+    files: [
+      {
+        path: "registry/fujin/examples/value-cards-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "advent-calendar-demo",
     type: "registry:example",
     registryDependencies: ["advent-calendar"],

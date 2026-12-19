@@ -1,0 +1,34 @@
+---
+title: Text Effects
+description: Small motion for headlines, eyebrows and labels. Each one is a component you drop around text, on one shared lib.
+---
+
+Four effects for short text, each in its own item:
+
+| Effect | What it does | Use it for |
+| --- | --- | --- |
+| [Split Text](/docs/animated/text/split-text) | Words or letters rise in from a soft blur, in turn | Headlines, leads |
+| [Rotating Text](/docs/animated/text/rotating-text) | One word swaps for the next, letter by letter | The changing word in a headline |
+| [Shiny Text](/docs/animated/text/shiny-text) | A glint sweeps across now and then | Eyebrows, badges |
+| [Decrypted Text](/docs/animated/text/decrypted-text) | Scrambled glyphs resolve into the text | Codes, coordinates, IDs |
+
+All of them:
+
+- run on the Web Animations API, so you add no CSS keyframes to your
+  stylesheet;
+- give screen readers the plain text once, and hide the moving pieces;
+- show the text still, in place, with `prefers-reduced-motion`.
+
+The [Terrain Hero](/docs/animated/sections/terrain-hero) and
+[Toon Hero](/docs/animated/sections/toon-hero) use all four, together with
+the [Orbit Button](/docs/animated/orbit-button) and the
+[Magnetic Button](/docs/animated/cursor/magnetic-button).
+
+## Build your own
+
+The hooks behind them are their own item, `motion-text`: `useReveal`,
+`useRotate`, `useDecrypt` and `useLoop`.
+
+```package-install
+npx shadcn@latest add @fujin/motion-text
+```

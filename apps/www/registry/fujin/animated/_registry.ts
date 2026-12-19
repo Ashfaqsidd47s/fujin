@@ -1,6 +1,8 @@
 import type { RegistryItemInput } from "@fujin/schema"
 
 import { cursor } from "./_cursor"
+import { sections } from "./_sections"
+import { text } from "./_text"
 
 /*
  * Animated: pieces whose motion is the point, for landing and marketing
@@ -1031,4 +1033,6 @@ export const animated: RegistryItemInput[] = [
     },
   },
   ...cursor,
+  ...text,
+  ...sections,
 ]

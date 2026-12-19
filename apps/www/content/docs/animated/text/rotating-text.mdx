@@ -1,0 +1,55 @@
+---
+title: Rotating Text
+description: A word that changes in place. Old letters leave upward, new ones arrive from below, and the line eases to the new width.
+component: rotating-text
+status: new
+---
+
+<ComponentPreview name="rotating-text-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/rotating-text
+```
+
+## Usage
+
+```tsx
+import { RotatingText } from "@/components/rotating-text"
+```
+
+```tsx
+<h1>
+  Characters you want to{" "}
+  <RotatingText words={["squeeze.", "collect.", "hug.", "animate."]} className="text-chart-4" />
+</h1>
+```
+
+## How it works
+
+The old and the new word share one grid cell in a clipped box. Every
+`interval` ms the old letters lift away and blur out while the new ones rise
+in from a blur, `stagger` ms apart and overlapping them, and the box eases to the new word's width, so the rest
+of the line slides instead of jumping.
+
+## Accessibility
+
+- Screen readers hear the first word, once; the rotation is `aria-hidden`
+  so it never interrupts them.
+- With `prefers-reduced-motion`, or `animated={false}`, it shows the first
+  word and stays.
+- It loops for as long as it is on the page. Keep it to a single word in a
+  heading, never information people must read.
+
+## API Reference
+
+<TypeTable
+  type={{
+    words: { type: "string[]" },
+    interval: { type: "number", default: "2600", description: "Ms each word stays." },
+    stagger: { type: "number", default: "30", description: "Ms between letters." },
+    delay: { type: "number", description: "Ms before the first word flows in, to join a headline entrance. Leave out to show it at once." },
+    animated: { type: "boolean", default: "true" },
+  }}
+/>

@@ -1,0 +1,55 @@
+---
+title: Decrypted Text
+description: Text that arrives scrambled and resolves, left to right, into the real characters.
+component: decrypted-text
+status: new
+---
+
+<ComponentPreview name="decrypted-text-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/decrypted-text
+```
+
+## Usage
+
+```tsx
+import { DecryptedText } from "@/components/decrypted-text"
+```
+
+```tsx
+<DecryptedText text="A-12 · Wetland, north basin" trigger="view" className="font-mono" />
+```
+
+## How it works
+
+Every letter and digit starts as a random glyph; spaces and punctuation
+stay put. One character resolves every `speed` ms, left to right. It writes
+the DOM directly, so React never re-renders per frame.
+
+- `trigger="view"` plays the first time it scrolls into view.
+- `"mount"` plays at once (after `delay`).
+- `"hover"` plays when first seen and again each time it is pointed at.
+
+Use a monospace face so the width holds while it settles.
+
+## Accessibility
+
+- Screen readers get the real text from an `sr-only` copy; the scramble is
+  `aria-hidden`.
+- With `prefers-reduced-motion` the real text shows at once.
+
+## API Reference
+
+<TypeTable
+  type={{
+    text: { type: "string" },
+    trigger: { type: "\"view\" | \"mount\" | \"hover\"", default: "\"view\"" },
+    speed: { type: "number", default: "32", description: "Ms per character resolved." },
+    delay: { type: "number", default: "0" },
+    glyphs: { type: "string", description: "Characters to scramble with." },
+    enabled: { type: "boolean", default: "true" },
+  }}
+/>

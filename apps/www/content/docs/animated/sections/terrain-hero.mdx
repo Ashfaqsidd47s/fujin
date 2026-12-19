@@ -1,0 +1,102 @@
+---
+title: Terrain Hero
+description: A living topographic map behind your headline, drawn on the GPU. Contour lines drift, a sensor sweep passes over them, and a hill rises under the cursor with a coordinate probe beside it.
+component: terrain-hero
+status: new
+---
+
+<ComponentPreview name="terrain-hero-demo" />
+
+Move the cursor over the map: the land rises under it, the contour lines ring
+round the hill and light up, and the probe reads out where you are.
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/terrain-hero
+```
+
+It brings `motion-scene` and `cursor-kit`, which run the copy's entrance, the
+markers' parallax and the map's loop.
+
+## Usage
+
+```tsx
+import { TerrainHero } from "@/components/terrain-hero"
+```
+
+```tsx
+<TerrainHero
+  title="Know your watershed."
+  description="Flow, quality and rainfall for every river you manage."
+  density={30}
+  speed={0.5}
+  readings={[
+    { label: "River flow", value: 412, unit: "m³/s", trend: "−8% vs last week" },
+    { label: "Water quality", value: 92, unit: "/100", trend: "Good" },
+    { label: "Rain, 7 days", value: 38, unit: "mm" },
+  ]}
+  markers={[{ code: "R-02", label: "Upper weir" }]}
+/>
+```
+
+## The copy
+
+The default headline rises in word by word and its accent word rotates
+(`words`); the eyebrow has a glint, the lead rises in word by word, the
+site markers you pass decrypt into place, the main button has a thin beam running round
+its edge and the second one leans toward the cursor. These are Fujin's
+[text effects](/docs/animated/text), [Orbit Button](/docs/animated/orbit-button)
+and [Magnetic Button](/docs/animated/cursor/magnetic-button). Pass your own
+`title` for a still headline.
+
+## The map
+
+- **Height.** One fragment shader builds the land from domain-warped noise
+  and lets it drift slowly. `speed={0}` holds it still.
+- **Contours.** Lines are anti-aliased in the shader at any pixel ratio;
+  every fifth is a thicker index line in the accent colour. `density` sets
+  how many there are.
+- **The cursor** raises a soft hill, so the lines bunch and ring round it,
+  and lights them up nearby. A probe follows with map coordinates.
+- **The sweep.** Now and then a band of light passes down the map, like a
+  sensor pass.
+- **Quiet zone.** Lines fade behind the copy and at the edges, so the
+  headline always reads.
+
+The canvas is transparent. The paper is the section's background, a touch
+of `--success` in `--background`, so light and dark themes each get their
+own map. Lines mix `--success` with `--foreground`.
+
+## Accessibility
+
+- The map, probe and site markers are `aria-hidden`. The heading, copy,
+  buttons and readings are real content; readings are a list named "Live
+  readings".
+- With `prefers-reduced-motion` the map draws once and holds still, and the
+  readings show their final values.
+- Touch doesn't raise the hill; a finger on the hero is scrolling.
+- Without WebGL2 the section keeps its paper and copy.
+
+## API Reference
+
+<TypeTable
+  type={{
+    eyebrow: { type: "ReactNode", default: '"Live from 2,400 field sensors"' },
+    title: { type: "ReactNode", description: "Replaces the default animated headline." },
+    words: { type: "string[]", default: "[\"living\", \"growing\", \"breathing\", \"changing\"]", description: "The word that changes in the default headline." },
+    description: { type: "string", description: "Rises in word by word." },
+    actions: { type: "ReactNode", description: "Replaces the two default buttons." },
+    readings: {
+      type: "{ label: string; value: number; decimals?: number; unit?: string; trend?: string }[]",
+      description: "Up to three, in the glass bar. [] hides it.",
+    },
+    markers: {
+      type: "{ code: string; label: string }[]",
+      description: "Up to two site tags on the map, from md up. None by default.",
+    },
+    density: { type: "number", default: "22", description: "Contour lines, 8-40." },
+    speed: { type: "number", default: "1", description: "How fast the land drifts." },
+    animated: { type: "boolean", default: "true" },
+  }}
+/>

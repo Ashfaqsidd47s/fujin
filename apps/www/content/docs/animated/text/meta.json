@@ -1,0 +1,5 @@
+{
+  "title": "Text Effects",
+  "defaultOpen": true,
+  "pages": ["index", "split-text", "rotating-text", "shiny-text", "decrypted-text"]
+}

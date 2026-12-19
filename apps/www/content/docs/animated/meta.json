@@ -1,5 +1,16 @@
 {
   "title": "Animated",
   "defaultOpen": true,
-  "pages": ["receipt-card", "coffee-cup", "laptop-film", "video-background", "advent-calendar", "glass-button", "cursor"]
+  "pages": [
+    "receipt-card",
+    "coffee-cup",
+    "laptop-film",
+    "video-background",
+    "advent-calendar",
+    "glass-button",
+    "orbit-button",
+    "text",
+    "cursor",
+    "sections"
+  ]
 }

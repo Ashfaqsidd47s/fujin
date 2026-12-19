@@ -1,0 +1,76 @@
+---
+title: Felt Hero
+description: A warm studio hero with a fuzzy felt character and a little helper bot. Real felt texture, eyes that follow the cursor, blinks, a swinging sprout and floating felt bits.
+component: felt-hero
+status: new
+---
+
+<ComponentPreview name="felt-hero-demo" />
+
+Move the cursor over the scene: Bramble and Pip watch it, the felt bits drift
+at different depths, and the sprout swings when you move sideways.
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/felt-hero
+```
+
+It brings `motion-scene`, the kit every motion section shares.
+
+## Usage
+
+```tsx
+import { FeltHero } from "@/components/felt-hero"
+```
+
+```tsx
+<FeltHero
+  eyebrow="Thimble · toy studio"
+  title="Toys that feel like home."
+  description="Plushies, puppets and pocket friends, sewn in small batches."
+  messages={["Psst.", "New plushies on Friday."]}
+/>
+```
+
+## The scene
+
+- **Felt.** Every felt part runs through one SVG filter: noise displaces its
+  edges so they go fuzzy, and the same noise lays a woolly grain on top. A
+  soft light from the top left gives the shapes their roundness.
+- **Bramble** follows the cursor with its eyes, blinks on its own clock
+  (now and then twice), and its sprout swings when the scene moves sideways.
+- **Pip**, the helper bot, floats nearer than Bramble, watches the cursor
+  with its screen eyes, and says something new every few seconds.
+- **Felt bits** (a star, a heart, a sewing button) drift at their own
+  depths, some against the cursor.
+- **Stats** count up from 0 the first time they scroll into view.
+
+The colours mix the theme's `destructive`, `success` and `warning` with
+white. Override `--felt-red`, `--felt-green` or `--felt-peach` on the
+section to pin them.
+
+## Accessibility
+
+- The illustration is `aria-hidden`; the heading, copy, buttons and stats
+  are real text.
+- Pip's speech bubble is decorative and hidden from assistive tech.
+- With `prefers-reduced-motion` nothing moves and the stats show their final
+  values.
+
+## API Reference
+
+<TypeTable
+  type={{
+    eyebrow: { type: "ReactNode", default: '"Fuzzwork · a small creative studio"' },
+    title: { type: "ReactNode" },
+    description: { type: "ReactNode" },
+    actions: { type: "ReactNode", description: "Replaces the two default buttons." },
+    stats: {
+      type: "{ value: number; suffix?: string; decimals?: number; label: string }[]",
+      description: "Count up when seen. [] hides the row.",
+    },
+    messages: { type: "string[]", description: "What Pip says, in turn." },
+    animated: { type: "boolean", default: "true" },
+  }}
+/>

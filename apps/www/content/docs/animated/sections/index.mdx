@@ -1,0 +1,54 @@
+---
+title: Motion Sections
+description: Whole page sections that move. Two heroes in real-time graphics, one handmade hero and a value section, on one shared kit.
+---
+
+Drop-in sections for landing pages. Each one is a single component with
+sensible copy you replace through props.
+
+| Section | Look | Built with |
+| --- | --- | --- |
+| [Felt Hero](/docs/animated/sections/felt-hero) | A fuzzy felt mascot and a helper bot, for a creative studio | SVG with a felt filter |
+| [Terrain Hero](/docs/animated/sections/terrain-hero) | A living topographic map, for a nature-data product | WebGL2 shader, text effects |
+| [Toon Hero](/docs/animated/sections/toon-hero) | A glossy 3D toy head, for a character artist's portfolio | Ray-marched WebGL2, text effects |
+| [Value Cards](/docs/animated/sections/value-cards) | A bento of four benefits with live charts | SVG reveals, cursor spotlight |
+
+The heroes use the [text effects](/docs/animated/text), the
+[Orbit Button](/docs/animated/orbit-button) and the
+[Magnetic Button](/docs/animated/cursor/magnetic-button), so installing one
+brings those too.
+
+## What they share
+
+- **Everything sleeps.** Loops pause off screen and in background tabs.
+- **Theme colours.** Every colour is mixed from your theme's tokens, so a
+  new theme changes the sections with it.
+- **Real content.** Headings, copy, buttons and numbers are real text;
+  pictures are `aria-hidden`.
+- **Reduced motion.** With `prefers-reduced-motion` each section shows its
+  finished state, still.
+
+## Build your own
+
+The kit behind them is its own item, `motion-scene`. Mark up a section
+with data attributes and it gets cursor parallax, eyes that follow, blinks,
+floats, swings, a staggered entrance, reveals when seen and counters.
+
+```package-install
+npx shadcn@latest add @fujin/motion-scene
+```
+
+| Attribute | Does |
+| --- | --- |
+| `data-depth="0.6"` | Moves with the cursor, more when nearer |
+| `data-turn="12"` | Turns toward the cursor in 3D |
+| `data-look="4"` | An eye's pupil follows the cursor |
+| `data-swing="18"` | Hangs and swings with sideways motion |
+| `data-float`, `data-drift` | Bobs, or drifts sideways, forever |
+| `data-blink` | Closes now and then |
+| `data-pulse` | A ring that swells and fades |
+| `data-flow="40"` | A dashed stroke that runs along its path |
+| `data-glow` | Gets `--glow-x`, `--glow-y` and `--glow` for a cursor spotlight |
+| `data-squash` | Squashes when pressed |
+| `data-enter="2"` | Rises in on mount, in order |
+| `data-rise`, `data-draw`, `data-grow`, `data-count` | Revealed when first seen (`data-delay` in ms) |
