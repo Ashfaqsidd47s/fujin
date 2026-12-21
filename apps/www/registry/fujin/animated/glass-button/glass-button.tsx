@@ -162,7 +162,7 @@ function GlassButton({
       data-variant={variant}
       data-tone={tone}
       className={cn(
-        "group/glass-button relative isolate inline-flex shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-full font-medium whitespace-nowrap outline-none select-none",
+        "group/glass-button relative isolate inline-flex shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-full font-medium whitespace-nowrap select-none",
         "transition-[translate,color] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
         "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
         solid ? "text-background" : "text-foreground",

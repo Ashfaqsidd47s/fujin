@@ -1,0 +1,184 @@
+---
+title: Liquid Button Group
+description: Related actions in one body of liquid glass. Icons show their word under the pointer, and the three dots grow into a menu.
+component: liquid-button-group
+status: new
+---
+
+<ComponentPreview name="liquid-button-group-demo" frame />
+
+**Use it for**
+
+- Two to five actions on the same thing: a message toolbar, map controls.
+- The few that matter as buttons, with the rest in a menu behind the dots.
+
+**Not for**
+
+- Choosing between options, where one stays selected: use
+  [Glass Controls](/docs/animated/glass-controls) or [Tabs](/docs/components/tabs).
+- A single action: use [Liquid Button](/docs/animated/liquid-button).
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/liquid-button-group
+```
+
+## Usage
+
+```tsx
+import {
+  LiquidButtonGroup,
+  LiquidButtonGroupItem,
+  LiquidToolbar,
+} from "@/components/liquid-button-group"
+```
+
+```tsx
+<LiquidButtonGroup aria-label="Message">
+  <LiquidButtonGroupItem onClick={archive}>Archive</LiquidButtonGroupItem>
+  <LiquidButtonGroupItem onClick={report}>Report</LiquidButtonGroupItem>
+</LiquidButtonGroup>
+```
+
+The group is the glass; its items are plain buttons lying in it. Point at one
+and the whole body swells. The glass is white in both themes. Colour it with a
+class, such as `bg-neutral-900 text-white`, or use `material="clear"` for
+glass that bends the page behind it.
+
+### Together and apart
+
+Put several groups in a `LiquidToolbar` to keep some actions in one body and
+others on their own. It lays them out and draws no glass.
+
+```tsx
+<LiquidToolbar aria-label="Message">
+  <LiquidButtonGroup className="bg-neutral-900 text-white">
+    <LiquidButtonGroupItem reveal="Back" onClick={back}>
+      <ArrowLeftIcon />
+    </LiquidButtonGroupItem>
+  </LiquidButtonGroup>
+  <LiquidButtonGroup>
+    <LiquidButtonGroupItem onClick={archive}>Archive</LiquidButtonGroupItem>
+    <LiquidButtonGroupItem onClick={report}>Report</LiquidButtonGroupItem>
+  </LiquidButtonGroup>
+</LiquidToolbar>
+```
+
+### An icon that shows its word
+
+Give an icon its word with `reveal`. The word comes in beside the icon under
+the pointer or the keyboard's focus, and the groups beside it move over. Under
+a finger it stays a moment after the finger has lifted. It is also the
+button's accessible name.
+
+`[--liquid-open:1]` keeps the word shown. Behind a breakpoint it gives a label
+where there is room and an icon where there is not:
+
+```tsx
+<LiquidButtonGroupItem reveal="Archive" className="sm:[--liquid-open:1]">
+  <ArchiveIcon />
+</LiquidButtonGroupItem>
+```
+
+### With a menu
+
+Wrap one group in a `LiquidMenu` and give its item the trigger. The group's
+glass is thrown to where the menu lies, swells into it and settles. Closing
+runs it back into the button.
+
+```tsx
+import {
+  LiquidMenu,
+  LiquidMenuContent,
+  LiquidMenuItem,
+  LiquidMenuSeparator,
+  LiquidMenuTrigger,
+} from "@/components/liquid-menu"
+```
+
+```tsx
+<LiquidMenu>
+  <LiquidButtonGroup>
+    <LiquidButtonGroupItem
+      render={<LiquidMenuTrigger />}
+      aria-label="More"
+      className="px-0"
+    >
+      <EllipsisIcon />
+    </LiquidButtonGroupItem>
+  </LiquidButtonGroup>
+  <LiquidMenuContent align="end">
+    <LiquidMenuItem onClick={mute}>Mute thread</LiquidMenuItem>
+    <LiquidMenuSeparator />
+    <LiquidMenuItem destructive onClick={remove}>
+      Delete
+    </LiquidMenuItem>
+  </LiquidMenuContent>
+</LiquidMenu>
+```
+
+The bend needs `backdrop-filter` with an SVG filter, which only Chromium has.
+Safari and Firefox show frosted glass with the same shape and motion.
+
+## API Reference
+
+### LiquidToolbar
+
+Takes every Base UI Toolbar prop. `aria-label` names the toolbar.
+
+### LiquidButtonGroup
+
+<TypeTable
+  type={{
+    size: { type: '"sm" | "md" | "lg"', default: '"md"', description: "32, 40 or 48px tall. Its items follow." },
+    material: { type: '"tinted" | "clear"', default: '"tinted"', description: "White or your own `bg-*` class, or clear glass that bends the page." },
+    disabled: { type: "boolean", default: "false", description: "Stops every item. They stay reachable with the arrow keys." },
+  }}
+/>
+
+### LiquidButtonGroupItem
+
+<TypeTable
+  type={{
+    reveal: { type: "string", description: "The word of an item that is an icon. Also its accessible name." },
+    render: { type: "ReactElement", description: "Another element to be, such as `<LiquidMenuTrigger />`." },
+  }}
+/>
+
+Takes every Base UI Toolbar Button prop as well.
+
+### LiquidMenu
+
+Takes every Base UI Menu prop: `open`, `defaultOpen`, `onOpenChange`.
+
+### LiquidMenuContent
+
+<TypeTable
+  type={{
+    side: { type: '"top" | "bottom"', default: '"bottom"', description: "Where the menu lies. It flips when there is no room." },
+    align: { type: '"start" | "center" | "end"', default: '"start"', description: "How it lines up with the button." },
+  }}
+/>
+
+### LiquidMenuItem
+
+<TypeTable
+  type={{
+    onClick: { type: "(event) => void", description: "Runs when it is chosen. The menu closes." },
+    destructive: { type: "boolean", default: "false", description: "Red, for actions that can't be undone." },
+    disabled: { type: "boolean", default: "false", description: "Can't be chosen." },
+  }}
+/>
+
+## Accessibility
+
+- A `role="toolbar"` with one tab stop. The arrow keys move between items
+  and wrap at the ends. Groups inside it are `role="group"`.
+- An icon needs its word in `reveal`, or an `aria-label`.
+- In the menu: arrow keys, Home, End and typing a letter move, Enter chooses,
+  Escape closes and gives the focus back to the button.
+- `sm` items are 28px tall, above the 24px minimum target.
+- Check the contrast of the text on the colour you give a group.
+- With `prefers-reduced-motion` the glass stays still, words show at once and
+  the menu opens without flowing.

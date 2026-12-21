@@ -1,0 +1,126 @@
+---
+title: Liquid Sweep
+description: A page that turns behind a wave of colour. The wave opens as a ring from the button that was pressed, and the next page is there behind it.
+component: liquid-sweep
+status: new
+---
+
+<ComponentPreview name="liquid-sweep-demo" frame />
+
+**Use it for**
+
+- The one step that changes the whole screen: paying, signing in, opening the
+  product from its landing page.
+
+**Not for**
+
+- Every link and every tab: it takes the whole screen for a second and a half.
+- A change to part of the page: let that part change where it is.
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/liquid-sweep
+```
+
+It is one function without dependencies. The preview uses it through
+[Liquid Action Button](/docs/animated/liquid-action-button), which installs it
+too.
+
+## Usage
+
+### From an action button
+
+`sweep` plays the wave once the action has worked. Put what changes the page
+in `change`:
+
+```tsx
+import { LiquidActionButton } from "@/components/liquid-action-button"
+```
+
+```tsx
+<LiquidActionButton
+  size="lg"
+  className="bg-neutral-900 text-white data-[state=done]:bg-[#30d158] data-[state=done]:text-neutral-950"
+  pendingLabel="Paying"
+  successLabel="Paid"
+  icon={<ArrowUpIcon />}
+  onAction={() => pay()}
+  sweep={{
+    colors: ["#009646", "#35ba00", "#8ceb5a", "#c4ff78"],
+    change: () => setPaid(true),
+  }}
+>
+  Pay now
+</LiquidActionButton>
+```
+
+### From any button
+
+```tsx
+import { flushSync } from "react-dom"
+
+import { sweepFrom } from "@/lib/liquid-sweep/sweep"
+```
+
+```tsx
+<Button
+  onClick={(event) =>
+    sweepFrom(event.currentTarget, {
+      change: () => flushSync(() => setView("app")),
+    })
+  }
+>
+  Open the app
+</Button>
+```
+
+The new page has to be there when `change` returns, so wrap a state update in
+`flushSync`. `change` may also return a promise; the page holds still until it
+resolves. Load what the new page needs before you call `sweepFrom`.
+
+## How it works
+
+1. The browser takes a picture of the page, `change` runs, and it takes
+   another. This is a view transition.
+2. The page is drawn a little towards the button.
+3. A ring of colour opens from under the button. Ahead of it is the old page,
+   behind it the new one. The button stays in front.
+
+A press, a scroll or a key ends it at once. Without view transitions, in a
+hidden tab or with reduced motion the page changes with no wave. Without WebGL
+the new page still opens as a circle, only without its colour.
+
+## Colours
+
+`colors` are four CSS colours, from the back of the wave to its front: deep,
+vivid, light, pale. Leave them out for shades of the button's own background.
+
+```tsx
+sweepFrom(button, {
+  colors: ["#0b3fb8", "#0a6cff", "#5aa9ff", "#d6e9ff"],
+  change,
+})
+```
+
+## API Reference
+
+### sweepFrom(button, options)
+
+<TypeTable
+  type={{
+    button: { type: "HTMLElement", required: true, description: "Where the ring opens. It stays in front of the wave." },
+    change: { type: "() => void | Promise<void>", required: true, description: "Changes the page behind the wave. Always called, also when nothing plays." },
+    colors: { type: "[string, string, string, string]", default: "shades of the button", description: "Four CSS colours, from the back of the wave to its front." },
+  }}
+/>
+
+Returns a promise that resolves when the wave has left the screen, and rejects
+with whatever `change` threw.
+
+## Accessibility
+
+- With `prefers-reduced-motion` there is no wave; `change` runs at once.
+- Any press, scroll or key ends the wave, so nobody has to wait for it.
+- The wave is only drawn: say what happened in text on the new page, and move
+  the focus there if the button is gone.

@@ -1,0 +1,77 @@
+---
+title: Liquid Switch
+description: An on/off switch whose white knob swells into a clear lens while it crosses the track.
+component: liquid-switch
+status: new
+---
+
+<ComponentPreview name="liquid-switch-demo" frame />
+
+**Use it for**
+
+- A setting that takes effect at once: notifications, Wi-Fi, dark mode.
+
+**Not for**
+
+- A choice that is saved later with a form: use a [Checkbox](/docs/components/checkbox).
+- More than two states: use [Glass Controls](/docs/animated/glass-controls).
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/liquid-switch
+```
+
+## Usage
+
+```tsx
+import { LiquidSwitch } from "@/components/liquid-switch"
+```
+
+```tsx
+const [on, setOn] = useState(true)
+
+<LiquidSwitch
+  label="Notifications"
+  description="Banners and sounds"
+  checked={on}
+  onCheckedChange={setOn}
+  onClassName="bg-[#34c759]"
+/>
+```
+
+Tap it to flip, or hold the knob and drag it across. A quick flick is enough.
+The track changes colour along with the knob, also halfway through a drag.
+
+## Colour
+
+`onClassName` is the track while it is on: any `bg-*` class. Without it the
+track is `bg-primary`.
+
+## API Reference
+
+<TypeTable
+  type={{
+    checked: { type: "boolean", description: "On or off, when you control it." },
+    defaultChecked: { type: "boolean", default: "false", description: "The first state, when you don't." },
+    onCheckedChange: { type: "(checked: boolean) => void", description: "Called with the new state." },
+    label: { type: "ReactNode", description: "Beside the switch, and its name." },
+    description: { type: "ReactNode", description: "A second, quieter line." },
+    labelSide: { type: '"left" | "right"', default: '"right"', description: "Which side the label sits on." },
+    size: { type: '"sm" | "md" | "lg"', default: '"md"', description: "Track height: 22, 28 or 36px." },
+    onClassName: { type: "string", default: '"bg-primary"', description: "The track while it is on." },
+    bend: { type: "number", default: "1", description: "How hard the knob bends the track; 0 turns it off." },
+  }}
+/>
+
+Takes the other Base UI Switch props as well, such as `name`, `disabled` and
+`required`.
+
+## Accessibility
+
+- A `role="switch"` with `aria-checked`: <kbd>Space</kbd> and <kbd>Enter</kbd>
+  flip it, and so does a press on the label.
+- Without a `label` it needs an `aria-label`.
+- The knob's place shows the state, never colour alone.
+- Every size has a target of at least 24px.
+- With `prefers-reduced-motion` the knob changes sides at once.
