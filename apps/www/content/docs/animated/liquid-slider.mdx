@@ -1,0 +1,89 @@
+---
+title: Liquid Slider
+description: A slider with a glass thumb. A small white pill at rest, it opens into a wide clear lens while you hold it.
+component: liquid-slider
+status: new
+---
+
+<ComponentPreview name="liquid-slider-demo" frame />
+
+**Use it for**
+
+- Picking a value on a continuous range: volume, brightness, opacity.
+
+**Not for**
+
+- Exact numbers people must type: use a [Number Field](/docs/components/number-field).
+- Two thumbs or a vertical track: use [Slider](/docs/components/slider).
+- Confirming one action: use [Liquid Slide](/docs/animated/liquid-slide).
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/liquid-slider
+```
+
+## Usage
+
+```tsx
+import { LiquidSlider } from "@/components/liquid-slider"
+```
+
+```tsx
+const [brightness, setBrightness] = useState(40)
+
+<LiquidSlider
+  label="Brightness"
+  value={brightness}
+  onValueChange={setBrightness}
+  startIcon={<MoonIcon />}
+  endIcon={<SunIcon />}
+  fillClassName="bg-linear-to-r from-amber-400 to-orange-500"
+/>
+```
+
+Drag the pill, or press the track to bring it there. While it is held it opens
+into a lens that bends the track under it and stretches with its speed. Let go
+and it springs back to the pill.
+
+## Colour
+
+`fillClassName` is the filled part of the track: any `bg-*` class, or a
+gradient. Without it the fill is `bg-primary`.
+
+```tsx
+<LiquidSlider label="Volume" defaultValue={60} fillClassName="bg-pink-500" />
+```
+
+## API Reference
+
+<TypeTable
+  type={{
+    label: { type: "string", required: true, description: "Names the slider, and is written above it." },
+    hideLabel: { type: "boolean", default: "false", description: "Leaves the label to screen readers." },
+    value: { type: "number", description: "The value, when you control it." },
+    defaultValue: { type: "number", default: "min", description: "The first value, when you don't." },
+    onValueChange: { type: "(value: number) => void", description: "Called with the new value." },
+    min: { type: "number", default: "0", description: "The lowest value." },
+    max: { type: "number", default: "100", description: "The highest value." },
+    step: { type: "number", default: "1", description: "The step between values." },
+    showValue: { type: "boolean", default: "true", description: "Writes the value beside the label." },
+    formatValue: { type: "(value: number) => string", description: "The value as words, on screen and for screen readers." },
+    startIcon: { type: "ReactNode", description: "An icon at the low end. Decorative." },
+    endIcon: { type: "ReactNode", description: "An icon at the high end. Decorative." },
+    size: { type: '"sm" | "md" | "lg" | "xl"', default: '"md"', description: "Track height: 8, 12, 18 or 26px. The glass grows with it." },
+    fillClassName: { type: "string", default: '"bg-primary"', description: "The filled part of the track." },
+    bend: { type: "number", default: "1", description: "How hard the lens bends the track; 0 turns it off." },
+  }}
+/>
+
+Takes the other Base UI Slider props as well, such as `name`, `disabled` and
+`onValueCommitted`.
+
+## Accessibility
+
+- A native range input does the work: arrow keys, <kbd>Page Up</kbd> and
+  <kbd>Page Down</kbd>, <kbd>Home</kbd> and <kbd>End</kbd>.
+- No drag needed: press anywhere on the track.
+- `label` names the input, and `formatValue` turns the number into words.
+- With `prefers-reduced-motion` the lens follows without springs.

@@ -1,0 +1,201 @@
+---
+title: Glass Controls
+description: iOS-style liquid glass controls. A segmented switch, a slider, a round icon button and music player buttons whose lens bends what is under it.
+component: glass-controls
+status: new
+---
+
+<ComponentPreview name="glass-controls-demo" />
+
+Tap or drag between Years, Months and All, and watch the letters bend at the
+rim. Drag the slider's lens over the icons at its ends.
+
+## Music player
+
+<ComponentPreview name="glass-player-demo" />
+
+Play folds into pause, the skip arrows step along by one, and the lens glides
+to the button you press.
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/glass-controls
+```
+
+It brings [Glass Button](/docs/animated/glass-button), whose refraction map
+it shares.
+
+## Usage
+
+```tsx
+import {
+  GlassIconButton,
+  GlassSegmented,
+  GlassSlider,
+} from "@/components/glass-controls"
+```
+
+```tsx
+<GlassSegmented
+  aria-label="Photo library view"
+  value={view}
+  onValueChange={setView}
+  options={[
+    { value: "years", label: "Years" },
+    { value: "months", label: "Months" },
+    { value: "all", label: "All" },
+  ]}
+/>
+
+<GlassSlider
+  aria-label="Text size"
+  min={0}
+  max={2}
+  value={size}
+  onValueChange={setSize}
+  startIcon={<TypeIcon />}
+  endIcon={<ALargeSmallIcon />}
+  getValueText={(v) => ["Small", "Medium", "Large"][v]}
+/>
+
+<GlassIconButton aria-label="Menu">
+  <MenuIcon />
+</GlassIconButton>
+```
+
+The player buttons live in their own file:
+
+```tsx
+import { GlassPlayButton, GlassTransport } from "@/components/glass-player"
+```
+
+```tsx
+<GlassPlayButton
+  playing={playing}
+  onPlayingChange={setPlaying}
+  progress={time / length}
+/>
+
+<GlassTransport
+  playing={playing}
+  onPlayingChange={setPlaying}
+  onPrevious={previousTrack}
+  onNext={nextTrack}
+/>
+```
+
+They are buttons only and play no sound. Set `playing` from your media
+element's `play` and `pause` events, so a headset button or a blocked
+autoplay keeps the icon true.
+
+## The lens
+
+- **It bends.** Near the rim the backdrop is pulled in from further inside,
+  like the edge of thick glass, and the middle stays clear. Blue bends a
+  little more than red, which leaves a thin fringe of colour at the edge.
+- **It moves like a drop.** It rides a spring to its place, stretches with
+  its speed, swells while you hold it and follows your finger.
+- **It only shows the state.** Under it are ordinary radios and a range
+  input, so forms, keyboards and screen readers work as usual.
+
+`refraction` scales the bend, and `0` turns it off. Only Chromium runs SVG
+filters on a backdrop. Safari and Firefox show clear glass with the same rim
+and motion.
+
+## Over what?
+
+Glass needs something behind it: photos, a map, scrolling text. Labels use
+`--foreground`, so over dark pictures wrap the control in `.dark` for white
+labels.
+
+## Accessibility
+
+- `GlassSegmented` is a radio group. Arrow keys move between options, and
+  tapping works as well as dragging. Name it with `aria-label`.
+- `GlassSlider` holds a native range input: arrows, Page Up and Page Down,
+  Home and End, or a click anywhere on the line. Use `getValueText` when the
+  number alone means little.
+- `GlassIconButton` requires an `aria-label`.
+- The player buttons change name with their state, Play or Pause. Translate
+  them with `labels`. The progress ring is decorative, so show the time or a
+  seek slider as well.
+- With `prefers-reduced-motion` the lens goes straight to its place.
+- Check text contrast over your real background.
+
+## API Reference
+
+### GlassSegmented
+
+<TypeTable
+  type={{
+    options: { type: "{ value: string; label: ReactNode; disabled?: boolean }[]", description: "Two to five short options, all the same width." },
+    value: { type: "string" },
+    defaultValue: { type: "string", default: "the first option" },
+    onValueChange: { type: "(value: string) => void" },
+    name: { type: "string", description: "Form field name." },
+    disabled: { type: "boolean", default: "false" },
+    refraction: { type: "number", default: "1" },
+  }}
+/>
+
+### GlassSlider
+
+<TypeTable
+  type={{
+    value: { type: "number" },
+    defaultValue: { type: "number", default: "min" },
+    onValueChange: { type: "(value: number) => void" },
+    min: { type: "number", default: "0" },
+    max: { type: "number", default: "100" },
+    step: { type: "number", default: "1" },
+    ticks: { type: "boolean", default: "true up to 10 steps", description: "A dot under every step." },
+    startIcon: { type: "ReactNode" },
+    endIcon: { type: "ReactNode" },
+    getValueText: { type: "(value: number) => string", description: "The value as words for screen readers." },
+    name: { type: "string", description: "Form field name." },
+    disabled: { type: "boolean", default: "false" },
+    refraction: { type: "number", default: "1" },
+  }}
+/>
+
+### GlassIconButton
+
+<TypeTable
+  type={{
+    "aria-label": { type: "string", description: "Required. Names the button." },
+    size: { type: '"sm" | "md" | "lg"', default: '"md"', description: "40, 52 or 64px." },
+    refraction: { type: "number", default: "1" },
+  }}
+/>
+
+Takes every Base UI Button prop as well.
+
+### GlassPlayButton
+
+<TypeTable
+  type={{
+    playing: { type: "boolean" },
+    defaultPlaying: { type: "boolean", default: "false" },
+    onPlayingChange: { type: "(playing: boolean) => void" },
+    progress: { type: "number", description: "0 to 1, drawn as a ring. Leave out for no ring." },
+    labels: { type: "{ play: string; pause: string }", default: '{ play: "Play", pause: "Pause" }' },
+    size: { type: '"sm" | "md" | "lg"', default: '"lg"' },
+    refraction: { type: "number", default: "1" },
+  }}
+/>
+
+### GlassTransport
+
+<TypeTable
+  type={{
+    playing: { type: "boolean" },
+    defaultPlaying: { type: "boolean", default: "false" },
+    onPlayingChange: { type: "(playing: boolean) => void" },
+    onPrevious: { type: "() => void" },
+    onNext: { type: "() => void" },
+    labels: { type: "{ previous: string; play: string; pause: string; next: string }", description: "The buttons' names, in English by default." },
+    disabled: { type: "boolean", default: "false" },
+    refraction: { type: "number", default: "1" },
+  }}
+/>

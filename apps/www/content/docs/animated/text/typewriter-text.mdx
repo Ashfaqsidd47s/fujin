@@ -1,0 +1,60 @@
+---
+title: Typewriter Text
+description: Text that types itself line after line, holds, deletes and types the next, with a blinking caret.
+component: typewriter-text
+status: new
+---
+
+<ComponentPreview name="typewriter-text-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/typewriter-text
+```
+
+## Usage
+
+```tsx
+import { TypewriterText } from "@/components/typewriter-text"
+```
+
+```tsx
+<p>
+  Fun fact: <TypewriterText lines={["it's mostly trees.", "the owls never signed the NDA."]} />
+</p>
+```
+
+## How it works
+
+Each line is typed one character at a time, a little unevenly like a
+person, with a beat after punctuation. It stays for `pause` ms, is deleted
+and the next one starts. With `loop={false}` it stops on the last line.
+
+An invisible copy of the longest line holds the space, so centred text
+around it doesn't move while it types. It writes the DOM directly, so React
+doesn't re-render per character.
+
+## Accessibility
+
+- Screen readers get the first line from an `sr-only` copy. The typing and
+  the caret are `aria-hidden`, so keep anything important out of the later
+  lines.
+- With `prefers-reduced-motion` the first line shows, still, with no caret.
+
+## API Reference
+
+<TypeTable
+  type={{
+    lines: { type: "string[]", description: "Typed one after another." },
+    typeSpeed: { type: "number", default: "48", description: "Ms per character typed." },
+    deleteSpeed: { type: "number", default: "22", description: "Ms per character deleted." },
+    pause: { type: "number", default: "2200", description: "Ms a finished line stays." },
+    delay: { type: "number", default: "0", description: "Ms before the first character." },
+    loop: { type: "boolean", default: "true" },
+    trigger: { type: "\"view\" | \"mount\"", default: "\"view\"" },
+    cursor: { type: "boolean", default: "true", description: "The blinking caret." },
+    cursorClassName: { type: "string", description: "Classes for the caret." },
+    enabled: { type: "boolean", default: "true" },
+  }}
+/>

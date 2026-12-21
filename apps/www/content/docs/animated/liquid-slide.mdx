@@ -1,0 +1,110 @@
+---
+title: Liquid Slide
+description: Slide to confirm. Carry a glass thumb to the end of its track to run one deliberate action; let go early and it springs back.
+component: liquid-slide
+status: new
+---
+
+<ComponentPreview name="liquid-slide-demo" frame />
+
+**Use it for**
+
+- A routine action a stray tap must not trigger: stop an alarm, pay, unlock, start a shift.
+- Phone screens, where a deliberate slide replaces a confirm dialog.
+
+**Not for**
+
+- Actions that are easy to undo: use [Liquid Button](/docs/animated/liquid-button).
+- An action a single press may start: use [Liquid Action Button](/docs/animated/liquid-action-button).
+- Consequences people must read first: use an [Alert Dialog](/docs/components/alert-dialog).
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/liquid-slide
+```
+
+## Usage
+
+```tsx
+import { LiquidSlide } from "@/components/liquid-slide"
+```
+
+```tsx
+<LiquidSlide
+  pendingLabel="Sending"
+  successLabel="Sent"
+  errorLabel="Not sent, slide to retry"
+  onConfirm={() => send()}
+>
+  Slide to send $240
+</LiquidSlide>
+```
+
+Return a promise from `onConfirm` and the slide waits for it. The track fills
+its container, so set the width on a parent or with `className`.
+
+## The flow
+
+1. **At rest** the thumb is frosted white glass. A band of light keeps crossing
+   the instruction, and the thumb nudges now and then until it is touched.
+2. **Drag.** The thumb turns to clear glass and bends the label it passes. The
+   track swells around it, and speed stretches it along its way.
+3. **Let go early** and it springs back. Past `threshold`, or with a quick
+   flick past the middle, it goes on to the end by itself.
+4. **The end** confirms without letting go. The track draws in to a ring around
+   the thumb, with `pendingLabel` and a spinner until the promise settles.
+5. **Success.** The thumb takes its `doneClassName` colour, a check draws itself
+   and `successLabel` stands beside it. It stays like this unless you set
+   `resetAfter`.
+6. **Failure.** The track opens, the thumb flies home and `errorLabel` replaces
+   the instruction until the next slide.
+
+## The rim
+
+With `mirror` the held thumb's rim picks up the colours around the track, like
+the orange button in the preview. It reads the `background-color` of what is
+within about 40px, so photos and gradients don't show in it.
+
+The bend runs in Chrome, Edge and other Chromium browsers. Safari and Firefox
+show a frosted thumb with the same rim and motion. Don't wrap the slide in an
+element with `filter`, `mask` or `opacity` below 1: the glass would have
+nothing to bend.
+
+## API Reference
+
+<TypeTable
+  type={{
+    children: { type: "string", required: true, description: "The instruction in the track, and the slider's accessible name." },
+    onConfirm: { type: "() => unknown", required: true, description: "Runs once the thumb reaches the end. Return a promise and it waits." },
+    onConfirmError: { type: "(error: unknown) => void", description: "Called with what onConfirm threw or rejected with." },
+    pendingLabel: { type: "string", description: "Written beside the spinner while it runs." },
+    successLabel: { type: "string", description: "Written beside the check once it has worked." },
+    errorLabel: { type: "string", description: "Replaces the instruction after a failure, until the next slide." },
+    threshold: { type: "number", default: "0.9", description: "Share of the way after which letting go confirms." },
+    resetAfter: { type: "number", default: "0", description: "Ms until a confirmed slide opens again; 0 keeps it confirmed." },
+    hint: { type: "boolean", default: "true", description: "Nudges the thumb every few seconds until it has been touched." },
+    shimmer: { type: "boolean", default: "true", description: "A band of light keeps crossing the instruction." },
+    mirror: { type: "boolean", default: "false", description: "The held thumb's rim picks up the colours around the track." },
+    icon: { type: "ReactNode", default: "a chevron", description: "The thumb's icon at rest." },
+    size: { type: '"sm" | "md" | "lg" | "xl"', default: '"md"', description: "Track height: 40, 48, 56 or 96px." },
+    doneClassName: { type: "string", default: '"bg-primary text-primary-foreground"', description: "The thumb once it has worked: its bg-* and text-*." },
+    disabled: { type: "boolean", default: "false", description: "Dims it and ignores pointer and keyboard." },
+  }}
+/>
+
+## Accessibility
+
+- A `role="slider"` named by its instruction, with `aria-valuenow` kept in step
+  with the thumb.
+- **No drag needed.** Press and hold the thumb and it glides to the end by
+  itself; let go early and it springs back.
+- **Keyboard.** Hold <kbd>Space</kbd> or <kbd>Enter</kbd> for the same glide.
+  Arrow keys move the thumb in tenths, <kbd>Page Up</kbd> and
+  <kbd>Page Down</kbd> in quarters, <kbd>End</kbd> confirms and <kbd>Home</kbd>
+  goes back.
+- The state labels are announced through a `role="status"` region. Set them, or
+  nothing is said.
+- The page still scrolls when a finger moves up or down over the track.
+- With `prefers-reduced-motion` each state shows at once, with no shimmer or
+  nudge.

@@ -1,0 +1,85 @@
+---
+title: Liquid Card
+description: A card made of frosted glass. Its face blurs and tints what lies behind so the text reads, and its rim bends it.
+component: liquid-card
+status: new
+---
+
+<ComponentPreview name="liquid-card-demo" frame />
+
+**Use it for**
+
+- A small surface of content over colour, a photo or motion: a widget, a summary, a now-playing card.
+- One or two cards, where what is behind them is part of the design.
+
+**Not for**
+
+- Long text and forms: the backdrop shows through. Use a [Card](/docs/components/card).
+- A card on a flat background: there is nothing to bend.
+- One clickable action: use [Liquid Button](/docs/animated/liquid-button).
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/liquid-card
+```
+
+## Usage
+
+```tsx
+import { LiquidCard } from "@/components/liquid-card"
+```
+
+```tsx
+<LiquidCard className="w-64 p-5">
+  <p className="font-semibold">Wednesday</p>
+  <p className="text-sm opacity-70">Design review · 10:00</p>
+</LiquidCard>
+```
+
+Size, padding and corners come from your classes. The glass follows the
+card's own `rounded-*`.
+
+## The glass
+
+- **Tint.** How much of the page colour covers the backdrop. Raise it over busy
+  pictures until the text reads well, lower it for clearer glass.
+- **Blur.** How frosted the face is, in pixels. `blur={0}` shows the backdrop
+  sharp.
+- **Bend.** How hard the rim bends what is behind it. `0` turns it off.
+
+```tsx
+<LiquidCard tint={0.3} blur={0} className="w-64 p-5">
+  …
+</LiquidCard>
+```
+
+Things may move behind it: the browser keeps the glass up to date, so there is
+nothing to switch on. The card itself stays still under the pointer, because it
+holds content.
+
+The bend runs in Chrome, Edge and other Chromium browsers. Safari and Firefox
+show the same card with plain frost. Don't wrap it in an element with `filter`,
+`mask` or `opacity` below 1: the glass would have nothing to bend.
+
+## API Reference
+
+<TypeTable
+  type={{
+    tint: { type: "number", default: "0.7", description: "How much of the page colour covers the backdrop, 0 to 1." },
+    blur: { type: "number", default: "3", description: "How frosted the face is, px of blur." },
+    bend: { type: "number", default: "1", description: "How hard the rim bends the backdrop; 0 turns it off." },
+    className: { type: "string", description: "Size, padding and corners." },
+  }}
+/>
+
+Takes every `<div>` prop as well.
+
+## Accessibility
+
+- A plain `<div>`. When the card stands for one thing, name it with
+  `role="group"` and an `aria-label`.
+- The glass is `aria-hidden`; only your content is read.
+- Check the text's contrast over your real background, at its darkest and its
+  lightest, and raise `tint` if it is low.
+- Stop what moves behind it with `prefers-reduced-motion`. The preview does.

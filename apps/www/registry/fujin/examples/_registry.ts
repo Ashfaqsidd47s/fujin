@@ -707,6 +707,127 @@ export const examples: RegistryItemInput[] = [
     ],
   },
   {
+    name: "typewriter-text-demo",
+    type: "registry:example",
+    registryDependencies: ["typewriter-text"],
+    files: [
+      {
+        path: "registry/fujin/examples/typewriter-text-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "glass-player-demo",
+    type: "registry:example",
+    registryDependencies: ["glass-controls"],
+    files: [
+      {
+        path: "registry/fujin/examples/glass-player-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-button-demo",
+    type: "registry:example",
+    registryDependencies: ["liquid-button"],
+    files: [
+      {
+        path: "registry/fujin/examples/liquid-button-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-action-button-demo",
+    type: "registry:example",
+    registryDependencies: ["liquid-action-button"],
+    files: [
+      {
+        path: "registry/fujin/examples/liquid-action-button-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-slide-demo",
+    type: "registry:example",
+    registryDependencies: ["liquid-slide"],
+    files: [
+      {
+        path: "registry/fujin/examples/liquid-slide-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-card-demo",
+    type: "registry:example",
+    registryDependencies: ["liquid-card", "motion-text"],
+    files: [
+      {
+        path: "registry/fujin/examples/liquid-card-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-slider-demo",
+    type: "registry:example",
+    registryDependencies: ["liquid-slider"],
+    files: [
+      {
+        path: "registry/fujin/examples/liquid-slider-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-switch-demo",
+    type: "registry:example",
+    registryDependencies: ["liquid-switch"],
+    files: [
+      {
+        path: "registry/fujin/examples/liquid-switch-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-sweep-demo",
+    type: "registry:example",
+    registryDependencies: ["liquid-action-button"],
+    files: [
+      {
+        path: "registry/fujin/examples/liquid-sweep-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-button-group-demo",
+    type: "registry:example",
+    registryDependencies: ["liquid-button-group"],
+    files: [
+      {
+        path: "registry/fujin/examples/liquid-button-group-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "glass-controls-demo",
+    type: "registry:example",
+    registryDependencies: ["glass-controls"],
+    files: [
+      {
+        path: "registry/fujin/examples/glass-controls-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "orbit-button-demo",
     type: "registry:example",
     registryDependencies: ["orbit-button"],

@@ -256,7 +256,7 @@ function AdventCalendar({
                   <Dialog.Close
                     data-slot="advent-calendar-close"
                     aria-label={labels.close}
-                    className="inline-flex size-9 items-center justify-center rounded-md bg-secondary text-foreground shadow-[inset_0_1px_0_var(--border)] transition-[background-color,scale] duration-150 outline-none hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-96"
+                    className="inline-flex size-9 items-center justify-center rounded-md bg-secondary text-foreground shadow-[inset_0_1px_0_var(--border)] transition-[background-color,scale] duration-150 hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-96"
                   >
                     <XIcon aria-hidden className="size-4" />
                   </Dialog.Close>
@@ -581,7 +581,7 @@ function AdventDoorTile({
           {event.href ? (
             <a
               href={event.href}
-              className="pointer-events-auto -mx-1 inline-flex min-h-6 items-center gap-1 self-start rounded-sm px-1 text-xs font-medium underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+              className="pointer-events-auto -mx-1 inline-flex min-h-6 items-center gap-1 self-start rounded-sm px-1 text-xs font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
             >
               <span className="@max-[120px]:sr-only">{labels.view}</span>
               <ArrowUpRightIcon aria-hidden className="size-3" />
@@ -615,7 +615,7 @@ function AdventDoorTile({
           onSelect?.(day.day)
         }}
         className={cn(
-          "group/door absolute inset-0 block origin-left rounded-[inherit] text-left outline-none transform-3d transition-[transform,scale] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none",
+          "group/door absolute inset-0 block origin-left rounded-[inherit] text-left transform-3d transition-[transform,scale] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none",
           locked ? "cursor-not-allowed" : "cursor-pointer in-data-ready:active:scale-97",
           open && !burn && "rotate-y-[-108deg]",
           // Burnt away: the parts go, the button (and its focus ring) stays.
@@ -782,7 +782,7 @@ function AdventCalendarTrigger({
       data-variant={variant}
       className={cn(
         // Hidden while open: the calendar flew out of it.
-        "group/trigger outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-popup-open:opacity-0 data-popup-open:duration-100 motion-reduce:transition-none",
+        "group/trigger focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-popup-open:opacity-0 data-popup-open:duration-100 motion-reduce:transition-none",
         variant === "desk"
           ? "inline-flex flex-col items-center gap-3 rounded-2xl p-3 text-center transition-opacity duration-300"
           : "inline-flex min-h-12 items-center gap-3 rounded-2xl border bg-card py-1.5 pr-4 pl-1.5 text-left text-card-foreground shadow-lg shadow-black/10 transition-[translate,scale,box-shadow,opacity] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-xl active:scale-97",

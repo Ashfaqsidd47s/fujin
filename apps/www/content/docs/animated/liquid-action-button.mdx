@@ -1,0 +1,122 @@
+---
+title: Liquid Action Button
+description: A liquid glass button for one async action. Its arrow floats apart as a droplet, melts in while the action runs and opens a wave of colour when it is done.
+component: liquid-action-button
+status: new
+---
+
+<ComponentPreview name="liquid-action-button-demo" frame />
+
+**Use it for**
+
+- One important action that takes a moment: deploy, publish, pay, sign in.
+- A step that ends in a changed page, with the new page behind the wave.
+
+**Not for**
+
+- Plain links and instant actions: use [Liquid Button](/docs/animated/liquid-button) or [Button](/docs/components/button).
+- Several on one screen, or `sweep` on an action people repeat all day.
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/liquid-action-button
+```
+
+## Usage
+
+```tsx
+import { LiquidActionButton } from "@/components/liquid-action-button"
+```
+
+```tsx
+<LiquidActionButton
+  size="lg"
+  className="bg-[#0a6cff] text-white"
+  pendingLabel="Deploying"
+  successLabel="Deployed"
+  onAction={() => deploy()}
+>
+  Deploy to production
+</LiquidActionButton>
+```
+
+Return a promise from `onAction` and the button waits for it. The glass takes
+its colour from the `bg-*` class, `bg-primary` by default.
+
+## The flow
+
+1. **At rest** the arrow floats apart as a droplet.
+2. **Press.** The droplet melts into the button and `pendingLabel` comes in
+   letter by letter, with a spinner where the arrow was.
+3. **Success.** `successLabel` and a check that draws itself. The glass swells
+   and lights up once, and the button stays in one piece.
+4. **Failure.** The droplet splits off again and `errorLabel` shows until the
+   next press. `onActionError` gets the error.
+
+```tsx
+<LiquidActionButton
+  onAction={() => publish()}
+  errorLabel="Try again"
+  onActionError={(error) => report(error)}
+>
+  Publish
+</LiquidActionButton>
+```
+
+To use the button again after a success, set `resetAfter` in milliseconds, or
+change `resetKey`. A new `resetKey` goes back to the start from any state and
+ignores the result of an action still running. It does not cancel the action.
+
+## The wave
+
+`sweep` draws the page a little towards the button on success and opens a ring
+of colour from it. Pass `colors`, from the back of the wave to its front, or
+leave them out for shades of the button. Put whatever changes the page in
+`change`, and the new page is there behind the wave:
+
+```tsx
+<LiquidActionButton
+  onAction={() => signIn()}
+  sweep={{
+    colors: ["#0b3fb8", "#0a6cff", "#5aa9ff", "#d6e9ff"],
+    change: () => setView("dashboard"),
+  }}
+>
+  Sign in
+</LiquidActionButton>
+```
+
+A press, a scroll or a key ends the wave at once. It is
+[Liquid Sweep](/docs/animated/liquid-sweep), which any other button can play
+too.
+
+## API Reference
+
+<TypeTable
+  type={{
+    onAction: { type: "() => unknown", required: true, description: "Runs on press. Return a promise and the button waits for it." },
+    onActionError: { type: "(error: unknown) => void", description: "Called with what the action threw or rejected with." },
+    pendingLabel: { type: "ReactNode", description: "The label while it runs. Defaults to the button's own." },
+    successLabel: { type: "ReactNode", description: "The label once it has worked. Defaults to the button's own." },
+    errorLabel: { type: "ReactNode", description: "The label after a failure, until the next press." },
+    resetAfter: { type: "number", default: "0", description: "Ms until a finished button can be pressed again; 0 keeps it finished." },
+    resetKey: { type: "unknown", description: "Change it to go back to the start from any state." },
+    icon: { type: "ReactNode", default: "an arrow", description: "The droplet's icon." },
+    sweep: { type: "boolean | { colors?, change? }", default: "false", description: "On success a wave of colour crosses the page from the button." },
+    size: { type: '"sm" | "md" | "lg"', default: '"md"', description: "32, 40 or 48px tall." },
+  }}
+/>
+
+Takes every Base UI Button prop as well, except `onClick`.
+
+## Accessibility
+
+- A real `<button>`: focus, Enter and Space work as usual.
+- It is `aria-busy` while it runs, and `aria-disabled` rather than `disabled`
+  while it runs or is finished, so it keeps the focus.
+- `pendingLabel`, `successLabel` and `errorLabel` are announced through a
+  `role="status"` region. Set all three: without them nothing is said.
+- Check the label's contrast on the colour you give it.
+- With `prefers-reduced-motion` the states switch at once and there is no
+  wave. `change` still runs.

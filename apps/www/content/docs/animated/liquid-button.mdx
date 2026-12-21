@@ -1,0 +1,82 @@
+---
+title: Liquid Button
+description: A button made of clear glass. It bends the page behind it, swells under the pointer and swings back like gel.
+component: liquid-button
+status: new
+---
+
+<ComponentPreview name="liquid-button-demo" frame />
+
+**Use it for**
+
+- One action: a call to action, a play button, a toolbar button.
+- Clear glass over imagery, colour or a pattern, where the bend shows.
+
+**Not for**
+
+- Every button of a dense form: use [Button](/docs/components/button) and keep the glass for the action that matters.
+- Choosing between options: use [Glass Controls](/docs/animated/glass-controls).
+
+## Installation
+
+```package-install
+npx shadcn@latest add @fujin/liquid-button
+```
+
+## Usage
+
+```tsx
+import { LiquidButton } from "@/components/liquid-button"
+```
+
+```tsx
+<LiquidButton size="xl" tint={0} icon={<PlayIcon />} iconPosition="start">
+  Play
+</LiquidButton>
+```
+
+## The glass
+
+- **Bend.** The rim pulls in what lies further inside, so a line near the edge
+  shows twice: straight, and again hugging the rim. `bend` sets how hard, and
+  `0` turns it off.
+- **Tint.** `tint={0}` lets everything through. Raise it over busy backgrounds
+  until the label reads well.
+- **Corners.** It follows the button's own: add `rounded-2xl` and the bend goes
+  with it.
+
+The bend runs in Chrome, Edge and other Chromium browsers. Safari and Firefox
+show frosted glass with the same rim and motion.
+
+## Hold and drag
+
+Press the button and drag away. It follows a little way, stretches along the
+pull and swings back when you let go. `pull={false}` keeps it in place.
+
+It writes `translate` and `scale` on the button, so put your own transforms on
+a wrapper. Don't wrap it in an element with `filter`, `mask` or `opacity` below
+1: the glass would have nothing to bend.
+
+## API Reference
+
+<TypeTable
+  type={{
+    size: { type: '"sm" | "md" | "lg" | "xl"', default: '"md"', description: "32, 40, 48 or 64px tall." },
+    icon: { type: "ReactNode", description: "An icon beside the label." },
+    iconPosition: { type: '"start" | "end"', default: '"end"', description: "Which side the icon sits on." },
+    tint: { type: "number", default: "0.25", description: "How much of the page colour covers the backdrop, 0 to 1." },
+    bend: { type: "number", default: "1", description: "How hard the rim bends the backdrop; 0 turns it off." },
+    pull: { type: "boolean", default: "true", description: "Hold and drag: it follows a little and swings back." },
+  }}
+/>
+
+Takes every Base UI Button prop as well.
+
+## Accessibility
+
+- A real `<button>`: focus, Enter and Space work as usual.
+- The glass is `aria-hidden`; only your label is announced. An icon without a
+  label needs an `aria-label`.
+- Check the label's contrast over your real background, and raise `tint` if it
+  is low.
+- With `prefers-reduced-motion` the button stays still.

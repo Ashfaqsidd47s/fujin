@@ -261,6 +261,50 @@ export const Index: Record<
     name: "decrypted-text-demo",
     component: React.lazy(() => import("@/registry/fujin/examples/decrypted-text-demo")),
   },
+  "typewriter-text-demo": {
+    name: "typewriter-text-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/typewriter-text-demo")),
+  },
+  "glass-player-demo": {
+    name: "glass-player-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/glass-player-demo")),
+  },
+  "liquid-button-demo": {
+    name: "liquid-button-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/liquid-button-demo")),
+  },
+  "liquid-action-button-demo": {
+    name: "liquid-action-button-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/liquid-action-button-demo")),
+  },
+  "liquid-slide-demo": {
+    name: "liquid-slide-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/liquid-slide-demo")),
+  },
+  "liquid-card-demo": {
+    name: "liquid-card-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/liquid-card-demo")),
+  },
+  "liquid-slider-demo": {
+    name: "liquid-slider-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/liquid-slider-demo")),
+  },
+  "liquid-switch-demo": {
+    name: "liquid-switch-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/liquid-switch-demo")),
+  },
+  "liquid-sweep-demo": {
+    name: "liquid-sweep-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/liquid-sweep-demo")),
+  },
+  "liquid-button-group-demo": {
+    name: "liquid-button-group-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/liquid-button-group-demo")),
+  },
+  "glass-controls-demo": {
+    name: "glass-controls-demo",
+    component: React.lazy(() => import("@/registry/fujin/examples/glass-controls-demo")),
+  },
   "orbit-button-demo": {
     name: "orbit-button-demo",
     component: React.lazy(() => import("@/registry/fujin/examples/orbit-button-demo")),

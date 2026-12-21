@@ -6,10 +6,13 @@ export async function ComponentSource({
   name,
   fileIndex = 0,
   title,
+  bare,
 }: {
   name: string
   fileIndex?: number
   title?: string
+  /** No title bar: what is around it already names the file. */
+  bare?: boolean
 }) {
   const source = await getRegistryFileSource(name, fileIndex)
   if (source === null) {
@@ -23,7 +26,7 @@ export async function ComponentSource({
     <DynamicCodeBlock
       lang={lang}
       code={source}
-      codeblock={{ title: title ?? file?.path.split("/").pop() }}
+      codeblock={bare ? {} : { title: title ?? file?.path.split("/").pop() }}
     />
   )
 }
